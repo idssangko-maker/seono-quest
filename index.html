@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>선오의 퀘스트 월드</title>
+<style>
+/*
+  Look of its own:
+  Three candidates:
+  1. Blocky voxel-game quest console (deep sky-slate #0F172A, pixel grid, chunky 3D-pressable emerald/blue/gold buttons, customizable block avatar).
+  2. Wooden tabletop RPG board with paper cards and brass dice.
+  3. Neon cyber-space terminal.
+  Chosen: #1 — Blocky voxel-game quest console for 10-year-old Seono who loves Roblox.
+  Ground is deep game-night slate (#0F172A) with subtle pixel grid; cards are raised game panels (#1E293B) with crisp borders and 3D bottom bevels.
+*/
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-2: #273549;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --green: #22c55e;
+  --green-dark: #15803d;
+  --blue: #3b82f6;
+  --blue-dark: #1d4ed8;
+  --gold: #facc15;
+  --gold-dark: #ca8a04;
+  --red: #f43f5e;
+  --red-dark: #be123c;
+  --purple: #a855f7;
+  --purple-dark: #7e22ce;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(51, 65, 85, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(51, 65, 85, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 14px calc(84px + env(safe-area-inset-bottom));
+}
+
+.hud {
+  background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+  border: 2px solid #334155;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 6px 0 #090d16;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.avatar-box {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  background: #0f172a;
+  border: 2px solid #475569;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.player-name {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lv-badge {
+  font-family: 'Galmuri11', 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: var(--purple);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--purple-dark);
+}
+
+.coin-pill {
+  font-family: 'Galmuri11', 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(250, 204, 21, 0.15);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.xp-wrap {
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.xp-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  width: 0%;
+  transition: width 0.35s ease;
+}
+
+.xp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+  font-family: 'Galmuri11', 'Pretendard', sans-serif;
+}
+
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.nav-btn {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 16px;
+  padding: 11px 8px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #090d16;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.nav-btn.active {
+  background: var(--blue);
+  border-color: #60a5fa;
+  color: #fff;
+  box-shadow: 0 4px 0 var(--blue-dark);
+}
+
+.nav-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #090d16;
+}
+
+.daily-banner {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.daily-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.daily-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.daily-count {
+  font-family: 'Galmuri11', 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(34, 197, 94, 0.14);
+  border: 1.5px solid var(--green);
+  padding: 6px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.quest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.quest-card {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 5px 0 #090d16;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.quest-card:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #090d16;
+}
+
+.quest-card.q-math { border-color: #38bdf8; }
+.quest-card.q-gugu { border-color: #f43f5e; }
+.quest-card.q-eng { border-color: #22c55e; }
+.quest-card.q-mix { border-color: #facc15; background: linear-gradient(135deg, #1e293b, #292524); }
+
+.quest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quest-tag {
+  font-family: 'Galmuri11', monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--gold);
+}
+
+.quest-title {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+}
+
+.quest-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Quiz Stage */
+.quiz-stage {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 6px 0 #090d16;
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.back-btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1.5px solid #475569;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.combo-badge {
+  font-family: 'Galmuri11', monospace;
+  font-size: 13px;
+  color: #fb923c;
+  background: rgba(251, 146, 60, 0.15);
+  border: 1.5px solid #fb923c;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.boss-bar-wrap {
+  background: #0f172a;
+  border: 1.5px solid #475569;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.boss-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+  font-family: 'Jua', sans-serif;
+}
+
+.hp-track {
+  height: 10px;
+  background: #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
+  transition: width 0.25s ease;
+}
+
+.question-box {
+  background: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.q-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.q-main {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 34px;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.q-hint {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #38bdf8;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.choice-btn {
+  font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 20px;
+  min-height: 58px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 2px solid #475569;
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #090d16;
+  transition: transform 0.08s ease;
+}
+
+.choice-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #090d16;
+}
+
+.choice-btn.correct {
+  background: var(--green);
+  border-color: #86efac;
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+
+.choice-btn.wrong {
+  background: var(--red);
+  border-color: #fda4af;
+  box-shadow: 0 4px 0 var(--red-dark);
+}
+
+.feedback-bar {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback-bar.ok {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1.5px solid var(--green);
+  color: #bbf7d0;
+}
+
+.feedback-bar.no {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1.5px solid var(--red);
+  color: #fecdd3;
+}
+
+.next-btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  background: var(--gold);
+  color: #0f172a;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--gold-dark);
+  white-space: nowrap;
+}
+
+/* Shop & Coupons */
+.section-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  margin: 14px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.shop-item {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 #090d16;
+}
+
+.shop-item.equipped {
+  border-color: var(--green);
+}
+
+.item-emoji {
+  font-size: 32px;
+}
+
+.item-name {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+}
+
+.item-btn {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+  border: none;
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+.item-btn.buy {
+  background: var(--gold);
+  color: #0f172a;
+  box-shadow: 0 3px 0 var(--gold-dark);
+}
+
+.item-btn.equip {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--blue-dark);
+}
+
+.item-btn.on {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+
+.item-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.coupon-card {
+  background: linear-gradient(135deg, #1e293b, #312e81);
+  border: 2px dashed var(--gold);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* Parent Stats */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.stat-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stat-val {
+  font-family: 'Galmuri11', 'Jua', sans-serif;
+  font-size: 22px;
+  color: var(--text);
+}
+
+.wrong-list {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.wrong-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.wrong-row:last-child { border-bottom: none; }
+
+.gugu-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.dan-chip {
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  padding: 7px 12px;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1.5px solid #475569;
+  background: var(--panel-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dan-chip.active {
+  background: var(--red);
+  border-color: #fda4af;
+  color: #fff;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 상단 HUD -->
+  <div class="hud">
+    <div class="avatar-box" id="avatarBox"></div>
+    <div class="hud-info">
+      <div class="hud-top">
+        <div class="player-name">
+          <span>선오</span>
+          <span class="lv-badge" id="lvBadge">Lv.1</span>
+        </div>
+        <div class="coin-pill">🪙 <span id="coinText">0</span></div>
+      </div>
+      <div class="xp-wrap"><div class="xp-bar" id="xpBar"></div></div>
+      <div class="xp-meta">
+        <span id="rankTitle">새싹 블록 탐험가</span>
+        <span id="xpText">0 / 100 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 탭 -->
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-btn active" data-tab="quests">⚔️ 퀘스트</button>
+    <button class="nav-btn" data-tab="shop">🛒 보상 상점</button>
+    <button class="nav-btn" data-tab="stats">📊 엄마 확인</button>
+  </div>
+
+  <!-- 1. 퀘스트 선택 화면 -->
+  <div id="tab-quests">
+    <div class="daily-banner">
+      <div>
+        <div class="daily-title">오늘의 10문제 퀘스트</div>
+        <div class="daily-sub">10문제 풀면 보너스 +30 코인!</div>
+      </div>
+      <div class="daily-count" id="dailyCount">0 / 10</div>
+    </div>
+
+    <div class="quest-grid">
+      <button class="quest-card q-math" onclick="startQuest('math')">
+        <div class="quest-head">
+          <span style="font-size:28px;">➕</span>
+          <span class="quest-tag">+10 코인</span>
+        </div>
+        <div class="quest-title">덧셈·뺄셈 던전</div>
+        <div class="quest-desc">두 자릿수 덧셈과 뺄셈으로 몬스터를 물리치자!</div>
+      </button>
+
+      <button class="quest-card q-gugu" onclick="startQuest('gugu')">
+        <div class="quest-head">
+          <span style="font-size:28px;">✖️</span>
+          <span class="quest-tag">+12 코인</span>
+        </div>
+        <div class="quest-title">구구단 보스전</div>
+        <div class="quest-desc">2단부터 9단까지! 원하는 단만 골라서 깰 수도 있어.</div>
+      </button>
+
+      <button class="quest-card q-eng" onclick="startQuest('eng')">
+        <div class="quest-head">
+          <span style="font-size:28px;">🔤</span>
+          <span class="quest-tag">+12 코인</span>
+        </div>
+        <div class="quest-title">영어 단어·파닉스 숲</div>
+        <div class="quest-desc">동물, 음식, 색깔, 학교 단어랑 빈칸 알파벳 맞히기!</div>
+      </button>
+
+      <button class="quest-card q-mix" onclick="startQuest('mix')">
+        <div class="quest-head">
+          <span style="font-size:28px;">🏆</span>
+          <span class="quest-tag">보너스 2배</span>
+        </div>
+        <div class="quest-title">오늘의 믹스 10판</div>
+        <div class="quest-desc">수학이랑 영어가 섞여서 나오는 10문제 도전 모드!</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 퀴즈 진행 스테이지 -->
+  <div id="quiz-stage" class="quiz-stage hidden">
+    <div class="stage-top">
+      <button class="back-btn" onclick="exitQuest()">← 나가기</button>
+      <div class="combo-badge">🔥 <span id="comboText">0</span> 콤보</div>
+    </div>
+
+    <div id="guguPicker" class="gugu-picker hidden"></div>
+
+    <div class="boss-bar-wrap">
+      <div class="boss-row">
+        <span id="stageLabel">스테이지 진행 중</span>
+        <span id="stageProgress">1 / 10</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill" id="hpFill" style="width:100%"></div></div>
+    </div>
+
+    <div class="question-box">
+      <div class="q-label" id="qLabel">문제</div>
+      <div class="q-main" id="qMain">3 + 4 = ?</div>
+      <div class="q-hint hidden" id="qHint"></div>
+    </div>
+
+    <div class="choices" id="choicesBox"></div>
+    <div id="feedbackBox" class="hidden"></div>
+  </div>
+
+  <!-- 2. 보상 상점 -->
+  <div id="tab-shop" class="hidden">
+    <div class="section-title">🧢 블록 아바타 꾸미기</div>
+    <div class="shop-grid" id="avatarShop"></div>
+
+    <div class="section-title">🎟️ 현실 보상 쿠폰 (엄마한테 보여주기!)</div>
+    <div id="couponShop"></div>
+
+    <div class="section-title">🎒 내가 가진 쿠폰</div>
+    <div id="myCoupons"></div>
+  </div>
+
+  <!-- 3. 엄마 확인용 기록 -->
+  <div id="tab-stats" class="hidden">
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-label">총 푼 문제</div>
+        <div class="stat-val" id="stTotal">0문제</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">전체 정답률</div>
+        <div class="stat-val" id="stAcc">0%</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">수학 맞힌 수</div>
+        <div class="stat-val" id="stMath">0개</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">영어 맞힌 수</div>
+        <div class="stat-val" id="stEng">0개</div>
+      </div>
+    </div>
+
+    <div class="section-title">📝 다시 한번 보면 좋은 문제</div>
+    <div class="wrong-list" id="wrongList"></div>
+  </div>
+</div>
+
+<script>
+const ENG_WORDS = [
+  // 동물
+  { en: "cat", ko: "고양이", cat: "동물", ph: "c_t", ans: "a" },
+  { en: "dog", ko: "강아지", cat: "동물", ph: "d_g", ans: "o" },
+  { en: "pig", ko: "돼지", cat: "동물", ph: "p_g", ans: "i" },
+  { en: "lion", ko: "사자", cat: "동물", ph: "l_on", ans: "i" },
+  { en: "tiger", ko: "호랑이", cat: "동물", ph: "t_ger", ans: "i" },
+  { en: "bear", ko: "곰", cat: "동물", ph: "b_ar", ans: "e" },
+  { en: "bird", ko: "새", cat: "동물", ph: "b_rd", ans: "i" },
+  { en: "fish", ko: "물고기", cat: "동물", ph: "f_sh", ans: "i" },
+  { en: "frog", ko: "개구리", cat: "동물", ph: "fr_g", ans: "o" },
+  { en: "duck", ko: "오리", cat: "동물", ph: "d_ck", ans: "u" },
+  { en: "rabbit", ko: "토끼", cat: "동물", ph: "r_bbit", ans: "a" },
+  { en: "monkey", ko: "원숭이", cat: "동물", ph: "m_nkey", ans: "o" },
+  // 음식
+  { en: "apple", ko: "사과", cat: "음식", ph: "_pple", ans: "a" },
+  { en: "banana", ko: "바나나", cat: "음식", ph: "b_nana", ans: "a" },
+  { en: "milk", ko: "우유", cat: "음식", ph: "m_lk", ans: "i" },
+  { en: "bread", ko: "빵", cat: "음식", ph: "br_ad", ans: "e" },
+  { en: "cake", ko: "케이크", cat: "음식", ph: "c_ke", ans: "a" },
+  { en: "water", ko: "물", cat: "음식", ph: "w_ter", ans: "a" },
+  { en: "egg", ko: "달걀", cat: "음식", ph: "_gg", ans: "e" },
+  { en: "rice", ko: "밥", cat: "음식", ph: "r_ce", ans: "i" },
+  { en: "pizza", ko: "피자", cat: "음식", ph: "p_zza", ans: "i" },
+  { en: "grape", ko: "포도", cat: "음식", ph: "gr_pe", ans: "a" },
+  // 색깔
+  { en: "red", ko: "빨간색", cat: "색깔", ph: "r_d", ans: "e" },
+  { en: "blue", ko: "파란색", cat: "색깔", ph: "bl_e", ans: "u" },
+  { en: "green", ko: "초록색", cat: "색깔", ph: "gr_en", ans: "e" },
+  { en: "yellow", ko: "노란색", cat: "색깔", ph: "y_llow", ans: "e" },
+  { en: "black", ko: "검은색", cat: "색깔", ph: "bl_ck", ans: "a" },
+  { en: "white", ko: "하얀색", cat: "색깔", ph: "wh_te", ans: "i" },
+  { en: "pink", ko: "분홍색", cat: "색깔", ph: "p_nk", ans: "i" },
+  // 숫자
+  { en: "one", ko: "하나 (1)", cat: "숫자", ph: "_ne", ans: "o" },
+  { en: "two", ko: "둘 (2)", cat: "숫자", ph: "tw_", ans: "o" },
+  { en: "three", ko: "셋 (3)", cat: "숫자", ph: "thr_e", ans: "e" },
+  { en: "four", ko: "넷 (4)", cat: "숫자", ph: "f_ur", ans: "o" },
+  { en: "five", ko: "다섯 (5)", cat: "숫자", ph: "f_ve", ans: "i" },
+  { en: "six", ko: "여섯 (6)", cat: "숫자", ph: "s_x", ans: "i" },
+  { en: "seven", ko: "일곱 (7)", cat: "숫자", ph: "s_ven", ans: "e" },
+  { en: "eight", ko: "여덟 (8)", cat: "숫자", ph: "_ight", ans: "e" },
+  { en: "nine", ko: "아홉 (9)", cat: "숫자", ph: "n_ne", ans: "i" },
+  { en: "ten", ko: "열 (10)", cat: "숫자", ph: "t_n", ans: "e" },
+  // 가족 & 사람
+  { en: "mom", ko: "엄마", cat: "가족", ph: "m_m", ans: "o" },
+  { en: "dad", ko: "아빠", cat: "가족", ph: "d_d", ans: "a" },
+  { en: "friend", ko: "친구", cat: "사람", ph: "fr_end", ans: "i" },
+  { en: "teacher", ko: "선생님", cat: "사람", ph: "t_acher", ans: "e" },
+  { en: "boy", ko: "남자아이", cat: "사람", ph: "b_y", ans: "o" },
+  { en: "girl", ko: "여자아이", cat: "사람", ph: "g_rl", ans: "i" },
+  // 학교 & 물건
+  { en: "book", ko: "책", cat: "학교", ph: "b_ok", ans: "o" },
+  { en: "pen", ko: "펜", cat: "학교", ph: "p_n", ans: "e" },
+  { en: "bag", ko: "가방", cat: "학교", ph: "b_g", ans: "a" },
+  { en: "desk", ko: "책상", cat: "학교", ph: "d_sk", ans: "e" },
+  { en: "chair", ko: "의자", cat: "학교", ph: "ch_ir", ans: "a" },
+  { en: "school", ko: "학교", cat: "학교", ph: "sch_ol", ans: "o" },
+  { en: "ball", ko: "공", cat: "놀이", ph: "b_ll", ans: "a" },
+  { en: "game", ko: "게임", cat: "놀이", ph: "g_me", ans: "a" },
+  // 자연 & 날씨
+  { en: "sun", ko: "해 / 태양", cat: "자연", ph: "s_n", ans: "u" },
+  { en: "moon", ko: "달", cat: "자연", ph: "m_on", ans: "o" },
+  { en: "star", ko: "별", cat: "자연", ph: "st_r", ans: "a" },
+  { en: "tree", ko: "나무", cat: "자연", ph: "tr_e", ans: "e" },
+  { en: "sky", ko: "하늘", cat: "자연", ph: "sk_", ans: "y" },
+  { en: "rain", ko: "비", cat: "자연", ph: "r_in", ans: "a" },
+  { en: "snow", ko: "눈", cat: "자연", ph: "sn_w", ans: "o" },
+  // 동작 & 인사
+  { en: "run", ko: "달리다", cat: "동작", ph: "r_n", ans: "u" },
+  { en: "jump", ko: "점프하다", cat: "동작", ph: "j_mp", ans: "u" },
+  { en: "eat", ko: "먹다", cat: "동작", ph: "_at", ans: "e" },
+  { en: "sleep", ko: "자다", cat: "동작", ph: "sl_ep", ans: "e" },
+  { en: "play", ko: "놀다", cat: "동작", ph: "pl_y", ans: "a" },
+  { en: "happy", ko: "행복한", cat: "기분", ph: "h_ppy", ans: "a" },
+  { en: "good", ko: "좋은", cat: "기분", ph: "g_od", ans: "o" },
+  { en: "big", ko: "큰", cat: "모양", ph: "b_g", ans: "i" },
+  { en: "small", ko: "작은", cat: "모양", ph: "sm_ll", ans: "a" },
+  { en: "fast", ko: "빠른", cat: "모양", ph: "f_st", ans: "a" }
+];
+
+const AVATAR_ITEMS = [
+  { id: "hat_cap", name: "파란 캡모자", emoji: "🧢", price: 40, slot: "head" },
+  { id: "hat_crown", name: "황금 왕관", emoji: "👑", price: 120, slot: "head" },
+  { id: "hat_wizard", name: "마법사 모자", emoji: "🧙", price: 90, slot: "head" },
+  { id: "face_shades", name: "멋쟁이 선글라스", emoji: "🕶️", price: 60, slot: "face" },
+  { id: "back_sword", name: "다이아 검", emoji: "⚔️", price: 150, slot: "hand" },
+  { id: "back_rocket", name: "로켓 부스터", emoji: "🚀", price: 200, slot: "hand" }
+];
+
+const COUPON_ITEMS = [
+  { id: "cp_roblox", name: "로블록스 15분 추가권", emoji: "🎮", price: 150 },
+  { id: "cp_snack", name: "간식 고르기 찬스", emoji: "🍪", price: 200 },
+  { id: "cp_ice", name: "아이스크림 1개 찬스", emoji: "🍦", price: 300 }
+];
+
+const RANKS = [
+  "새싹 블록 탐험가",
+  "용감한 연산 기사",
+  "구구단 헌터",
+  "파닉스 레인저",
+  "퀘스트 마스터",
+  "전설의 블록 영웅"
+];
+
+// State helpers (one key per item in localStorage)
+function getNum(key, def = 0) {
+  const v = localStorage.getItem(key);
+  return v !== null ? Number(v) : def;
+}
+function getJson(key, def) {
+  try {
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : def;
+  } catch { return def; }
+}
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+
+let state = {
+  xp: getNum("sq_xp", 0),
+  coins: getNum("sq_coins", 30),
+  totalSolved: getNum("sq_total", 0),
+  totalCorrect: getNum("sq_correct", 0),
+  mathCorrect: getNum("sq_math_ok", 0),
+  engCorrect: getNum("sq_eng_ok", 0),
+  owned: getJson("sq_owned", []),
+  equipped: getJson("sq_equipped", {}),
+  coupons: getJson("sq_coupons", []),
+  wrongLog: getJson("sq_wrong", []),
+  dailyDate: localStorage.getItem("sq_daily_date") || todayStr(),
+  dailyCount: getNum("sq_daily_count", 0),
+  dailyBonusDone: localStorage.getItem("sq_daily_bonus") === "1"
+};
+
+if (state.dailyDate !== todayStr()) {
+  state.dailyDate = todayStr();
+  state.dailyCount = 0;
+  state.dailyBonusDone = false;
+  localStorage.setItem("sq_daily_date", state.dailyDate);
+  localStorage.setItem("sq_daily_count", "0");
+  localStorage.setItem("sq_daily_bonus", "0");
+}
+
+function saveProgress() {
+  localStorage.setItem("sq_xp", String(state.xp));
+  localStorage.setItem("sq_coins", String(state.coins));
+  localStorage.setItem("sq_total", String(state.totalSolved));
+  localStorage.setItem("sq_correct", String(state.totalCorrect));
+  localStorage.setItem("sq_math_ok", String(state.mathCorrect));
+  localStorage.setItem("sq_eng_ok", String(state.engCorrect));
+  localStorage.setItem("sq_daily_date", state.dailyDate);
+  localStorage.setItem("sq_daily_count", String(state.dailyCount));
+  localStorage.setItem("sq_daily_bonus", state.dailyBonusDone ? "1" : "0");
+}
+
+function renderAvatar() {
+  const head = state.equipped.head || "";
+  const face = state.equipped.face || "";
+  const hand = state.equipped.hand || "";
+
+  let hatSvg = "";
+  if (head === "hat_cap") {
+    hatSvg = `<rect x="18" y="6" width="36" height="10" rx="3" fill="#3b82f6"/><rect x="34" y="12" width="24" height="5" rx="2" fill="#1d4ed8"/>`;
+  } else if (head === "hat_crown") {
+    hatSvg = `<polygon points="20,16 24,5 32,12 36,3 40,12 48,5 52,16" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>`;
+  } else if (head === "hat_wizard") {
+    hatSvg = `<polygon points="36,2 20,17 52,17" fill="#a855f7"/><rect x="15" y="15" width="42" height="4" rx="2" fill="#7e22ce"/>`;
+  }
+
+  let faceSvg = `<circle cx="30" cy="27" r="2.5" fill="#0f172a"/><circle cx="42" cy="27" r="2.5" fill="#0f172a"/><path d="M31 34 Q36 38 41 34" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if (face === "face_shades") {
+    faceSvg = `<rect x="23" y="23" width="11" height="7" rx="2" fill="#0f172a"/><rect x="38" y="23" width="11" height="7" rx="2" fill="#0f172a"/><line x1="34" y1="26" x2="38" y2="26" stroke="#0f172a" stroke-width="2"/><path d="M31 35 Q36 38 41 35" stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  }
+
+  let handSvg = "";
+  if (hand === "back_sword") {
+    handSvg = `<line x1="58" y1="54" x2="68" y2="30" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><line x1="55" y1="48" x2="63" y2="52" stroke="#facc15" stroke-width="3"/>`;
+  } else if (hand === "back_rocket") {
+    handSvg = `<rect x="6" y="40" width="9" height="18" rx="3" fill="#f43f5e"/><polygon points="7,58 14,58 10.5,66" fill="#facc15"/>`;
+  }
+
+  document.getElementById("avatarBox").innerHTML = `
+    <svg width="72" height="72" viewBox="0 0 72 72">
+      ${handSvg}
+      <rect x="20" y="40" width="32" height="24" rx="5" fill="#3b82f6"/>
+      <rect x="12" y="42" width="7" height="18" rx="3" fill="#facc15"/>
+      <rect x="53" y="42" width="7" height="18" rx="3" fill="#facc15"/>
+      <rect x="21" y="15" width="30" height="24" rx="6" fill="#fde047"/>
+      ${faceSvg}
+      ${hatSvg}
+    </svg>
+  `;
+}
+
+function renderHUD() {
+  const lv = Math.floor(state.xp / 100) + 1;
+  const curXp = state.xp % 100;
+  document.getElementById("lvBadge").textContent = `Lv.${lv}`;
+  document.getElementById("coinText").textContent = state.coins;
+  document.getElementById("xpBar").style.width = `${curXp}%`;
+  document.getElementById("xpText").textContent = `${curXp} / 100 XP`;
+  document.getElementById("rankTitle").textContent = RANKS[Math.min(lv - 1, RANKS.length - 1)];
+  document.getElementById("dailyCount").textContent = `${Math.min(state.dailyCount, 10)} / 10`;
+  renderAvatar();
+}
+
+// Tabs
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    exitQuest();
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const t = btn.dataset.tab;
+    ["quests", "shop", "stats"].forEach(k => {
+      document.getElementById(`tab-${k}`).classList.toggle("hidden", k !== t);
+    });
+    if (t === "shop") renderShop();
+    if (t === "stats") renderStats();
+  });
+});
+
+// Quiz Engine
+let currentMode = null;
+let selectedDan = 0; // 0 = all
+let qIndex = 0;
+let qTotal = 10;
+let combo = 0;
+let currentQ = null;
+let answered = false;
+
+function randInt(a, b) {
+  return Math.floor(Math.random() * (b - a + 1)) + a;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function makeMathQ() {
+  const isAdd = Math.random() < 0.55;
+  let a, b, ans, text;
+  if (isAdd) {
+    a = randInt(11, 69);
+    b = randInt(5, 39);
+    ans = a + b;
+    text = `${a} + ${b} = ?`;
+  } else {
+    a = randInt(21, 89);
+    b = randInt(6, a - 3);
+    ans = a - b;
+    text = `${a} - ${b} = ?`;
+  }
+  const wrongs = new Set();
+  while (wrongs.size < 3) {
+    const delta = shuffle([-10, -2, -1, 1, 2, 10, 3, -3])[0];
+    const cand = ans + delta;
+    if (cand > 0 && cand !== ans) wrongs.add(cand);
+  }
+  return {
+    subject: "math",
+    label: "덧셈·뺄셈 몬스터",
+    main: text,
+    hint: "",
+    answer: String(ans),
+    choices: shuffle([String(ans), ...Array.from(wrongs).map(String)]),
+    coins: 10
+  };
+}
+
+function makeGuguQ() {
+  const a = selectedDan ? selectedDan : randInt(2, 9);
+  const b = randInt(1, 9);
+  const ans = a * b;
+  const wrongs = new Set();
+  while (wrongs.size < 3) {
+    const cand = a * randInt(1, 9) + shuffle([0, 0, 1, -1, 2, -2])[0];
+    if (cand > 0 && cand !== ans) wrongs.add(cand);
+  }
+  return {
+    subject: "math",
+    label: `${a}단 보스 공격!`,
+    main: `${a} × ${b} = ?`,
+    hint: "",
+    answer: String(ans),
+    choices: shuffle([String(ans), ...Array.from(wrongs).map(String)]),
+    coins: 12
+  };
+}
+
+function makeEngQ() {
+  const item = ENG_WORDS[randInt(0, ENG_WORDS.length - 1)];
+  const style = randInt(0, 2); // 0: en->ko, 1: ko->en, 2: phonics blank
+  if (style === 0) {
+    const others = shuffle(ENG_WORDS.filter(w => w.en !== item.en)).slice(0, 3).map(w => w.ko);
+    return {
+      subject: "eng",
+      label: `영어 단어 (${item.cat}) · 무슨 뜻일까?`,
+      main: item.en,
+      hint: "",
+      answer: item.ko,
+      choices: shuffle([item.ko, ...others]),
+      coins: 12
+    };
+  } else if (style === 1) {
+    const others = shuffle(ENG_WORDS.filter(w => w.en !== item.en)).slice(0, 3).map(w => w.en);
+    return {
+      subject: "eng",
+      label: `영어 단어 (${item.cat}) · 영어로 고르기`,
+      main: item.ko,
+      hint: "",
+      answer: item.en,
+      choices: shuffle([item.en, ...others]),
+      coins: 12
+    };
+  } else {
+    const vowels = ["a", "e", "i", "o", "u", "y"].filter(v => v !== item.ans);
+    const others = shuffle(vowels).slice(0, 3);
+    return {
+      subject: "eng",
+      label: `파닉스 빈칸 채우기 · 뜻: ${item.ko}`,
+      main: item.ph,
+      hint: "빈칸(_)에 들어갈 알파벳은?",
+      answer: item.ans,
+      choices: shuffle([item.ans, ...others]),
+      coins: 14
+    };
+  }
+}
+
+function buildDanPicker() {
+  const el = document.getElementById("guguPicker");
+  if (currentMode !== "gugu") {
+    el.classList.add("hidden");
+    return;
+  }
+  el.classList.remove("hidden");
+  const dans = [0, 2, 3, 4, 5, 6, 7, 8, 9];
+  el.innerHTML = dans.map(d =>
+    `<button class="dan-chip ${selectedDan === d ? "active" : ""}" onclick="pickDan(${d})">${d === 0 ? "전체" : d + "단"}</button>`
+  ).join("");
+}
+
+window.pickDan = function(d) {
+  selectedDan = d;
+  buildDanPicker();
+  nextQuestion(true);
+};
+
+window.startQuest = function(mode) {
+  currentMode = mode;
+  qIndex = 0;
+  combo = 0;
+  document.getElementById("tab-quests").classList.add("hidden");
+  document.getElementById("navTabs").classList.add("hidden");
+  document.getElementById("quiz-stage").classList.remove("hidden");
+  buildDanPicker();
+  nextQuestion(false);
+};
+
+window.exitQuest = function() {
+  currentMode = null;
+  document.getElementById("quiz-stage").classList.add("hidden");
+  document.getElementById("navTabs").classList.remove("hidden");
+  document.getElementById("tab-quests").classList.remove("hidden");
+  renderHUD();
+};
+
+function nextQuestion(resetCurrent) {
+  if (!resetCurrent) qIndex++;
+  if (qIndex > qTotal) {
+    // Stage clear!
+    const bonus = currentMode === "mix" ? 40 : 20;
+    state.coins += bonus;
+    state.xp += 30;
+    saveProgress();
+    renderHUD();
+    document.getElementById("qLabel").textContent = "🎉 스테이지 클리어!";
+    document.getElementById("qMain").textContent = `보너스 +${bonus} 코인!`;
+    document.getElementById("qHint").classList.add("hidden");
+    document.getElementById("choicesBox").innerHTML = "";
+    document.getElementById("feedbackBox").className = "feedback-bar ok";
+    document.getElementById("feedbackBox").innerHTML = `<span>10문제 완주 대단해!</span><button class="next-btn" onclick="startQuest('${currentMode}')">한 판 더!</button>`;
+    document.getElementById("feedbackBox").classList.remove("hidden");
+    return;
+  }
+
+  answered = false;
+  document.getElementById("comboText").textContent = combo;
+  document.getElementById("stageProgress").textContent = `${qIndex} / ${qTotal}`;
+  const hpPct = Math.max(0, Math.round(((qTotal - qIndex + 1) / qTotal) * 100));
+  document.getElementById("hpFill").style.width = `${hpPct}%`;
+
+  const modeNames = {
+    math: "덧셈·뺄셈 던전",
+    gugu: "구구단 보스전",
+    eng: "영어·파닉스 숲",
+    mix: "오늘의 믹스 10판"
+  };
+  document.getElementById("stageLabel").textContent = modeNames[currentMode];
+
+  if (currentMode === "math") currentQ = makeMathQ();
+  else if (currentMode === "gugu") currentQ = makeGuguQ();
+  else if (currentMode === "eng") currentQ = makeEngQ();
+  else {
+    const r = Math.random();
+    currentQ = r < 0.34 ? makeMathQ() : (r < 0.67 ? makeGuguQ() : makeEngQ());
+  }
+
+  document.getElementById("qLabel").textContent = currentQ.label;
+  document.getElementById("qMain").textContent = currentQ.main;
+  const hintEl = document.getElementById("qHint");
+  if (currentQ.hint) {
+    hintEl.textContent = currentQ.hint;
+    hintEl.classList.remove("hidden");
+  } else {
+    hintEl.classList.add("hidden");
+  }
+
+  const box = document.getElementById("choicesBox");
+  box.innerHTML = currentQ.choices.map((c, idx) =>
+    `<button class="choice-btn" data-idx="${idx}" onclick="pickAnswer(this, '${c.replace(/'/g, "\\'")}')">${c}</button>`
+  ).join("");
+  document.getElementById("feedbackBox").classList.add("hidden");
+}
+
+window.pickAnswer = function(btn, val) {
+  if (answered) return;
+  answered = true;
+  const ok = val === currentQ.answer;
+  const btns = document.querySelectorAll(".choice-btn");
+  btns.forEach(b => {
+    if (b.textContent === currentQ.answer) b.classList.add("correct");
+  });
+
+  state.totalSolved++;
+  state.dailyCount++;
+
+  const fb = document.getElementById("feedbackBox");
+  if (ok) {
+    combo++;
+    const mult = currentMode === "mix" ? 2 : 1;
+    const gainCoins = currentQ.coins * mult;
+    state.coins += gainCoins;
+    state.xp += 15;
+    state.totalCorrect++;
+    if (currentQ.subject === "math") state.mathCorrect++;
+    else state.engCorrect++;
+
+    let bonusMsg = "";
+    if (state.dailyCount >= 10 && !state.dailyBonusDone) {
+      state.dailyBonusDone = true;
+      state.coins += 30;
+      bonusMsg = " (+오늘의 10문제 보너스 30🪙!)";
+    }
+
+    fb.className = "feedback-bar ok";
+    fb.innerHTML = `<span>정답! +${gainCoins}🪙${bonusMsg}</span><button class="next-btn" onclick="nextQuestion(false)">다음 문제 →</button>`;
+  } else {
+    btn.classList.add("wrong");
+    combo = 0;
+    state.xp += 4;
+    state.wrongLog.unshift({ q: currentQ.main, a: currentQ.answer });
+    if (state.wrongLog.length > 20) state.wrongLog.pop();
+    localStorage.setItem("sq_wrong", JSON.stringify(state.wrongLog));
+
+    fb.className = "feedback-bar no";
+    fb.innerHTML = `<span>아깝다! 정답은 <b>${currentQ.answer}</b></span><button class="next-btn" onclick="nextQuestion(false)">다음 문제 →</button>`;
+  }
+  document.getElementById("comboText").textContent = combo;
+  fb.classList.remove("hidden");
+  saveProgress();
+  renderHUD();
+};
+
+// Shop
+function renderShop() {
+  const avBox = document.getElementById("avatarShop");
+  avBox.innerHTML = AVATAR_ITEMS.map(item => {
+    const owned = state.owned.includes(item.id);
+    const eq = state.equipped[item.slot] === item.id;
+    let btnHtml = "";
+    if (eq) {
+      btnHtml = `<button class="item-btn on" onclick="toggleEquip('${item.id}', '${item.slot}')">장착 중 ✓</button>`;
+    } else if (owned) {
+      btnHtml = `<button class="item-btn equip" onclick="toggleEquip('${item.id}', '${item.slot}')">장착하기</button>`;
+    } else {
+      const can = state.coins >= item.price;
+      btnHtml = `<button class="item-btn buy" ${can ? "" : "disabled"} onclick="buyAvatar('${item.id}', ${item.price}, '${item.slot}')">🪙 ${item.price} 구매</button>`;
+    }
+    return `
+      <div class="shop-item ${eq ? "equipped" : ""}">
+        <div class="item-emoji">${item.emoji}</div>
+        <div class="item-name">${item.name}</div>
+        ${btnHtml}
+      </div>
+    `;
+  }).join("");
+
+  const cpBox = document.getElementById("couponShop");
+  cpBox.innerHTML = COUPON_ITEMS.map(c => {
+    const can = state.coins >= c.price;
+    return `
+      <div class="coupon-card">
+        <div>
+          <div class="item-name">${c.emoji} ${c.name}</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">엄마에게 보여주고 쓰는 보상권</div>
+        </div>
+        <button class="item-btn buy" style="width:auto; padding:8px 14px;" ${can ? "" : "disabled"} onclick="buyCoupon('${c.id}')">🪙 ${c.price}</button>
+      </div>
+    `;
+  }).join("");
+
+  const myBox = document.getElementById("myCoupons");
+  if (state.coupons.length === 0) {
+    myBox.innerHTML = `<div style="color:var(--muted); font-size:14px; padding:10px 0;">아직 모은 쿠폰이 없어. 퀘스트 깨고 코인을 모아봐!</div>`;
+  } else {
+    myBox.innerHTML = state.coupons.map((c, idx) => `
+      <div class="coupon-card" style="border-color:var(--green);">
+        <div>
+          <div class="item-name">${c.emoji} ${c.name}</div>
+          <div style="font-size:12px; color:#86efac;">획득: ${c.date}</div>
+        </div>
+        <button class="item-btn on" style="width:auto; padding:8px 14px;" onclick="useCoupon(${idx})">사용 완료</button>
+      </div>
+    `).join("");
+  }
+}
+
+window.buyAvatar = function(id, price, slot) {
+  if (state.coins < price) return;
+  state.coins -= price;
+  state.owned.push(id);
+  state.equipped[slot] = id;
+  localStorage.setItem("sq_owned", JSON.stringify(state.owned));
+  localStorage.setItem("sq_equipped", JSON.stringify(state.equipped));
+  saveProgress();
+  renderHUD();
+  renderShop();
+};
+
+window.toggleEquip = function(id, slot) {
+  if (state.equipped[slot] === id) delete state.equipped[slot];
+  else state.equipped[slot] = id;
+  localStorage.setItem("sq_equipped", JSON.stringify(state.equipped));
+  renderHUD();
+  renderShop();
+};
+
+window.buyCoupon = function(id) {
+  const item = COUPON_ITEMS.find(c => c.id === id);
+  if (!item || state.coins < item.price) return;
+  state.coins -= item.price;
+  state.coupons.unshift({ ...item, date: todayStr() });
+  localStorage.setItem("sq_coupons", JSON.stringify(state.coupons));
+  saveProgress();
+  renderHUD();
+  renderShop();
+};
+
+window.useCoupon = function(idx) {
+  state.coupons.splice(idx, 1);
+  localStorage.setItem("sq_coupons", JSON.stringify(state.coupons));
+  renderShop();
+};
+
+// Stats
+function renderStats() {
+  document.getElementById("stTotal").textContent = `${state.totalSolved}문제`;
+  const acc = state.totalSolved ? Math.round((state.totalCorrect / state.totalSolved) * 100) : 0;
+  document.getElementById("stAcc").textContent = `${acc}%`;
+  document.getElementById("stMath").textContent = `${state.mathCorrect}개`;
+  document.getElementById("stEng").textContent = `${state.engCorrect}개`;
+
+  const wl = document.getElementById("wrongList");
+  if (state.wrongLog.length === 0) {
+    wl.innerHTML = `<div style="color:var(--muted); font-size:14px;">틀린 문제가 아직 없어요!</div>`;
+  } else {
+    wl.innerHTML = state.wrongLog.slice(0, 10).map(w => `
+      <div class="wrong-row">
+        <span>${w.q}</span>
+        <b style="color:#4ade80;">정답: ${w.a}</b>
+      </div>
+    `).join("");
+  }
+}
+
+renderHUD();
+</script>
+</body>
+</html>
