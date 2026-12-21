@@ -250,6 +250,7 @@ html, body {
 .quest-card.q-math { border-color: #38bdf8; }
 .quest-card.q-gugu { border-color: #f43f5e; }
 .quest-card.q-eng { border-color: #22c55e; }
+.quest-card.q-hanja { border-color: #a855f7; }
 .quest-card.q-mix { border-color: #facc15; background: linear-gradient(135deg, #1e293b, #292524); }
 
 .quest-head {
@@ -674,13 +675,22 @@ html, body {
         <div class="quest-desc">동물, 음식, 색깔, 학교 단어랑 빈칸 알파벳 맞히기!</div>
       </button>
 
+      <button class="quest-card q-hanja" onclick="startQuest('hanja')">
+        <div class="quest-head">
+          <span style="font-size:28px;">🀄</span>
+          <span class="quest-tag">+12 코인</span>
+        </div>
+        <div class="quest-title">한자 7·8급 탑</div>
+        <div class="quest-desc">8급 50자, 7급 100자! 급수 골라서 훈·음 퀴즈 깨기!</div>
+      </button>
+
       <button class="quest-card q-mix" onclick="startQuest('mix')">
         <div class="quest-head">
           <span style="font-size:28px;">🏆</span>
           <span class="quest-tag">보너스 2배</span>
         </div>
         <div class="quest-title">오늘의 믹스 10판</div>
-        <div class="quest-desc">수학이랑 영어가 섞여서 나오는 10문제 도전 모드!</div>
+        <div class="quest-desc">수학·영어·한자가 섞여서 나오는 10문제 도전 모드!</div>
       </button>
     </div>
   </div>
@@ -742,6 +752,10 @@ html, body {
       <div class="stat-box">
         <div class="stat-label">영어 맞힌 수</div>
         <div class="stat-val" id="stEng">0개</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">한자 맞힌 수</div>
+        <div class="stat-val" id="stHanja">0개</div>
       </div>
     </div>
 
@@ -832,6 +846,62 @@ const ENG_WORDS = [
   { en: "fast", ko: "빠른", cat: "모양", ph: "f_st", ans: "a" }
 ];
 
+const HANJA_LIST = [
+  // 8급 (50자)
+  { ch: "校", r: "학교 교", g: 8 }, { ch: "敎", r: "가르칠 교", g: 8 }, { ch: "九", r: "아홉 구", g: 8 },
+  { ch: "國", r: "나라 국", g: 8 }, { ch: "軍", r: "군사 군", g: 8 }, { ch: "金", r: "쇠 금 / 성 김", g: 8 },
+  { ch: "南", r: "남녘 남", g: 8 }, { ch: "女", r: "계집 녀", g: 8 }, { ch: "年", r: "해 년", g: 8 },
+  { ch: "大", r: "큰 대", g: 8 }, { ch: "東", r: "동녘 동", g: 8 }, { ch: "六", r: "여섯 륙", g: 8 },
+  { ch: "萬", r: "일만 만", g: 8 }, { ch: "母", r: "어미 모", g: 8 }, { ch: "木", r: "나무 목", g: 8 },
+  { ch: "門", r: "문 문", g: 8 }, { ch: "民", r: "백성 민", g: 8 }, { ch: "白", r: "흰 백", g: 8 },
+  { ch: "父", r: "아비 부", g: 8 }, { ch: "北", r: "북녘 북", g: 8 }, { ch: "四", r: "넉 사", g: 8 },
+  { ch: "山", r: "뫼 산", g: 8 }, { ch: "三", r: "석 삼", g: 8 }, { ch: "生", r: "날 생", g: 8 },
+  { ch: "西", r: "서녘 서", g: 8 }, { ch: "先", r: "먼저 선", g: 8 }, { ch: "小", r: "작을 소", g: 8 },
+  { ch: "水", r: "물 수", g: 8 }, { ch: "室", r: "집 실", g: 8 }, { ch: "十", r: "열 십", g: 8 },
+  { ch: "五", r: "다섯 오", g: 8 }, { ch: "王", r: "임금 왕", g: 8 }, { ch: "外", r: "바깥 외", g: 8 },
+  { ch: "月", r: "달 월", g: 8 }, { ch: "二", r: "두 이", g: 8 }, { ch: "人", r: "사람 인", g: 8 },
+  { ch: "一", r: "한 일", g: 8 }, { ch: "日", r: "날 일", g: 8 }, { ch: "長", r: "길 장", g: 8 },
+  { ch: "弟", r: "아우 제", g: 8 }, { ch: "中", r: "가운데 중", g: 8 }, { ch: "靑", r: "푸를 청", g: 8 },
+  { ch: "寸", r: "마디 촌", g: 8 }, { ch: "七", r: "일곱 칠", g: 8 }, { ch: "土", r: "흙 토", g: 8 },
+  { ch: "八", r: "여덟 팔", g: 8 }, { ch: "韓", r: "나라 한", g: 8 }, { ch: "兄", r: "형 형", g: 8 },
+  { ch: "火", r: "불 화", g: 8 }, { ch: "學", r: "배울 학", g: 8 },
+  // 7급 (100자)
+  { ch: "家", r: "집 가", g: 7 }, { ch: "歌", r: "노래 가", g: 7 }, { ch: "間", r: "사이 간", g: 7 },
+  { ch: "江", r: "강 강", g: 7 }, { ch: "車", r: "수레 거/차", g: 7 }, { ch: "工", r: "장인 공", g: 7 },
+  { ch: "空", r: "빌 공", g: 7 }, { ch: "氣", r: "기운 기", g: 7 }, { ch: "記", r: "기록할 기", g: 7 },
+  { ch: "男", r: "사내 남", g: 7 }, { ch: "內", r: "안 내", g: 7 }, { ch: "農", r: "농사 농", g: 7 },
+  { ch: "答", r: "대답 답", g: 7 }, { ch: "道", r: "길 도", g: 7 }, { ch: "冬", r: "겨울 동", g: 7 },
+  { ch: "動", r: "움직일 동", g: 7 }, { ch: "同", r: "한가지 동", g: 7 }, { ch: "登", r: "오를 등", g: 7 },
+  { ch: "來", r: "올 래", g: 7 }, { ch: "力", r: "힘 력", g: 7 }, { ch: "老", r: "늙을 로", g: 7 },
+  { ch: "里", r: "마을 리", g: 7 }, { ch: "林", r: "수풀 림", g: 7 }, { ch: "立", r: "설 립", g: 7 },
+  { ch: "每", r: "매양 매", g: 7 }, { ch: "面", r: "낯 면", g: 7 }, { ch: "名", r: "이름 명", g: 7 },
+  { ch: "命", r: "목숨 명", g: 7 }, { ch: "問", r: "물을 문", g: 7 }, { ch: "文", r: "글월 문", g: 7 },
+  { ch: "物", r: "물건 물", g: 7 }, { ch: "百", r: "일백 백", g: 7 }, { ch: "夫", r: "지아비 부", g: 7 },
+  { ch: "不", r: "아닐 불", g: 7 }, { ch: "事", r: "일 사", g: 7 }, { ch: "社", r: "모일 사", g: 7 },
+  { ch: "算", r: "셈 산", g: 7 }, { ch: "色", r: "빛 색", g: 7 }, { ch: "書", r: "글 서", g: 7 },
+  { ch: "席", r: "자리 석", g: 7 }, { ch: "姓", r: "성씨 성", g: 7 }, { ch: "世", r: "인간 세", g: 7 },
+  { ch: "少", r: "적을 소", g: 7 }, { ch: "所", r: "바 소", g: 7 }, { ch: "手", r: "손 수", g: 7 },
+  { ch: "數", r: "셈 수", g: 7 }, { ch: "時", r: "때 시", g: 7 }, { ch: "市", r: "저자 시", g: 7 },
+  { ch: "食", r: "밥 식", g: 7 }, { ch: "植", r: "심을 식", g: 7 }, { ch: "心", r: "마음 심", g: 7 },
+  { ch: "安", r: "편안 안", g: 7 }, { ch: "語", r: "말씀 어", g: 7 }, { ch: "然", r: "그럴 연", g: 7 },
+  { ch: "午", r: "낮 오", g: 7 }, { ch: "右", r: "오른 우", g: 7 }, { ch: "育", r: "기를 육", g: 7 },
+  { ch: "音", r: "소리 음", g: 7 }, { ch: "邑", r: "고을 읍", g: 7 }, { ch: "醫", r: "의원 의", g: 7 },
+  { ch: "入", r: "들 입", g: 7 }, { ch: "自", r: "스스로 자", g: 7 }, { ch: "字", r: "글자 자", g: 7 },
+  { ch: "場", r: "마당 장", g: 7 }, { ch: "電", r: "번개 전", g: 7 }, { ch: "前", r: "앞 전", g: 7 },
+  { ch: "全", r: "온전 전", g: 7 }, { ch: "正", r: "바를 정", g: 7 }, { ch: "足", r: "발 족", g: 7 },
+  { ch: "左", r: "왼 좌", g: 7 }, { ch: "主", r: "주인 주", g: 7 }, { ch: "住", r: "살 주", g: 7 },
+  { ch: "重", r: "무거울 중", g: 7 }, { ch: "地", r: "땅 지", g: 7 }, { ch: "紙", r: "종이 지", g: 7 },
+  { ch: "直", r: "곧을 직", g: 7 }, { ch: "川", r: "내 천", g: 7 }, { ch: "天", r: "하늘 천", g: 7 },
+  { ch: "千", r: "일천 천", g: 7 }, { ch: "草", r: "풀 초", g: 7 }, { ch: "村", r: "마을 촌", g: 7 },
+  { ch: "秋", r: "가을 추", g: 7 }, { ch: "春", r: "봄 춘", g: 7 }, { ch: "出", r: "날 출", g: 7 },
+  { ch: "便", r: "편할 편", g: 7 }, { ch: "平", r: "평평할 평", g: 7 }, { ch: "夏", r: "여름 하", g: 7 },
+  { ch: "下", r: "아래 하", g: 7 }, { ch: "漢", r: "한수 한", g: 7 }, { ch: "海", r: "바다 해", g: 7 },
+  { ch: "行", r: "다닐 행", g: 7 }, { ch: "幸", r: "다행 행", g: 7 }, { ch: "向", r: "향할 향", g: 7 },
+  { ch: "活", r: "살 활", g: 7 }, { ch: "休", r: "쉴 휴", g: 7 }, { ch: "訓", r: "가르칠 훈", g: 7 },
+  { ch: "花", r: "꽃 화", g: 7 }, { ch: "話", r: "말씀 화", g: 7 }, { ch: "孝", r: "효도 효", g: 7 },
+  { ch: "後", r: "뒤 후", g: 7 }
+];
+
 const AVATAR_ITEMS = [
   { id: "hat_cap", name: "파란 캡모자", emoji: "🧢", price: 40, slot: "head" },
   { id: "hat_crown", name: "황금 왕관", emoji: "👑", price: 120, slot: "head" },
@@ -879,6 +949,7 @@ let state = {
   totalCorrect: getNum("sq_correct", 0),
   mathCorrect: getNum("sq_math_ok", 0),
   engCorrect: getNum("sq_eng_ok", 0),
+  hanjaCorrect: getNum("sq_hanja_ok", 0),
   owned: getJson("sq_owned", []),
   equipped: getJson("sq_equipped", {}),
   coupons: getJson("sq_coupons", []),
@@ -904,6 +975,7 @@ function saveProgress() {
   localStorage.setItem("sq_correct", String(state.totalCorrect));
   localStorage.setItem("sq_math_ok", String(state.mathCorrect));
   localStorage.setItem("sq_eng_ok", String(state.engCorrect));
+  localStorage.setItem("sq_hanja_ok", String(state.hanjaCorrect));
   localStorage.setItem("sq_daily_date", state.dailyDate);
   localStorage.setItem("sq_daily_count", String(state.dailyCount));
   localStorage.setItem("sq_daily_bonus", state.dailyBonusDone ? "1" : "0");
@@ -978,6 +1050,7 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 // Quiz Engine
 let currentMode = null;
 let selectedDan = 0; // 0 = all
+let selectedGrade = 0; // 0 = 7+8급 전체, 8 = 8급, 7 = 7급
 let qIndex = 0;
 let qTotal = 10;
 let combo = 0;
@@ -1088,21 +1161,62 @@ function makeEngQ() {
   }
 }
 
+function makeHanjaQ() {
+  const pool = selectedGrade ? HANJA_LIST.filter(h => h.g === selectedGrade) : HANJA_LIST;
+  const item = pool[randInt(0, pool.length - 1)];
+  const style = randInt(0, 1); // 0: 한자->훈음, 1: 훈음->한자
+  if (style === 0) {
+    const others = shuffle(HANJA_LIST.filter(h => h.ch !== item.ch)).slice(0, 3).map(h => h.r);
+    return {
+      subject: "hanja",
+      label: `${item.g}급 한자 · 무슨 글자일까?`,
+      main: item.ch,
+      hint: "",
+      answer: item.r,
+      choices: shuffle([item.r, ...others]),
+      coins: 12
+    };
+  } else {
+    const others = shuffle(HANJA_LIST.filter(h => h.ch !== item.ch)).slice(0, 3).map(h => h.ch);
+    return {
+      subject: "hanja",
+      label: `${item.g}급 한자 · 알맞은 한자는?`,
+      main: item.r,
+      hint: "",
+      answer: item.ch,
+      choices: shuffle([item.ch, ...others]),
+      coins: 12
+    };
+  }
+}
+
 function buildDanPicker() {
   const el = document.getElementById("guguPicker");
-  if (currentMode !== "gugu") {
+  if (currentMode === "gugu") {
+    el.classList.remove("hidden");
+    const dans = [0, 2, 3, 4, 5, 6, 7, 8, 9];
+    el.innerHTML = dans.map(d =>
+      `<button class="dan-chip ${selectedDan === d ? "active" : ""}" onclick="pickDan(${d})">${d === 0 ? "전체" : d + "단"}</button>`
+    ).join("");
+  } else if (currentMode === "hanja") {
+    el.classList.remove("hidden");
+    const grades = [{ g: 0, t: "7·8급 전체" }, { g: 8, t: "8급 (50자)" }, { g: 7, t: "7급 (100자)" }];
+    el.innerHTML = grades.map(x =>
+      `<button class="dan-chip ${selectedGrade === x.g ? "active" : ""}" onclick="pickGrade(${x.g})">${x.t}</button>`
+    ).join("");
+  } else {
     el.classList.add("hidden");
-    return;
   }
-  el.classList.remove("hidden");
-  const dans = [0, 2, 3, 4, 5, 6, 7, 8, 9];
-  el.innerHTML = dans.map(d =>
-    `<button class="dan-chip ${selectedDan === d ? "active" : ""}" onclick="pickDan(${d})">${d === 0 ? "전체" : d + "단"}</button>`
-  ).join("");
 }
 
 window.pickDan = function(d) {
   selectedDan = d;
+  buildDanPicker();
+  nextQuestion(true);
+};
+
+window.pickGrade = function(g) {
+  selectedGrade = g;
   buildDanPicker();
   nextQuestion(true);
 };
@@ -1155,6 +1269,7 @@ function nextQuestion(resetCurrent) {
     math: "덧셈·뺄셈 던전",
     gugu: "구구단 보스전",
     eng: "영어·파닉스 숲",
+    hanja: "한자 7·8급 탑",
     mix: "오늘의 믹스 10판"
   };
   document.getElementById("stageLabel").textContent = modeNames[currentMode];
@@ -1162,9 +1277,10 @@ function nextQuestion(resetCurrent) {
   if (currentMode === "math") currentQ = makeMathQ();
   else if (currentMode === "gugu") currentQ = makeGuguQ();
   else if (currentMode === "eng") currentQ = makeEngQ();
+  else if (currentMode === "hanja") currentQ = makeHanjaQ();
   else {
     const r = Math.random();
-    currentQ = r < 0.34 ? makeMathQ() : (r < 0.67 ? makeGuguQ() : makeEngQ());
+    currentQ = r < 0.25 ? makeMathQ() : (r < 0.5 ? makeGuguQ() : (r < 0.75 ? makeEngQ() : makeHanjaQ()));
   }
 
   document.getElementById("qLabel").textContent = currentQ.label;
@@ -1205,7 +1321,8 @@ window.pickAnswer = function(btn, val) {
     state.xp += 15;
     state.totalCorrect++;
     if (currentQ.subject === "math") state.mathCorrect++;
-    else state.engCorrect++;
+    else if (currentQ.subject === "eng") state.engCorrect++;
+    else if (currentQ.subject === "hanja") state.hanjaCorrect++;
 
     let bonusMsg = "";
     if (state.dailyCount >= 10 && !state.dailyBonusDone) {
@@ -1331,6 +1448,7 @@ function renderStats() {
   document.getElementById("stAcc").textContent = `${acc}%`;
   document.getElementById("stMath").textContent = `${state.mathCorrect}개`;
   document.getElementById("stEng").textContent = `${state.engCorrect}개`;
+  document.getElementById("stHanja").textContent = `${state.hanjaCorrect}개`;
 
   const wl = document.getElementById("wrongList");
   if (state.wrongLog.length === 0) {
