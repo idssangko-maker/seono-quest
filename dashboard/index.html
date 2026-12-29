@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF8EC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="선오 겨울방학">
+<meta name="format-detection" content="telephone=no">
+<title>선오 겨울방학 대시보드</title>
+<style>
+  /* 넥서스 7 (Android 6.0.1 / 구형 Chrome·WebView) 호환용: CSS 변수·grid·gap·sticky 사용 안 함 */
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+  html,body{margin:0;padding:0}
+  body{
+    background:#FFF8EC; color:#33404F;
+    font-family:-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.45;
+    padding-bottom:34px;
+    -webkit-text-size-adjust:100%;
+  }
+  body.night{background:#0F141A;color:#E6EDF5}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 10px}
+  .hidden{display:none!important}
+
+  /* ── 상단 바 ── */
+  .topbar{overflow:hidden;padding:10px 2px 4px}
+  .brand{font-size:20px;font-weight:900;letter-spacing:-0.02em;line-height:1.3;padding-top:3px}
+  .night-btn{float:right;font-family:inherit;font-size:14px;font-weight:800;padding:9px 12px;margin-left:8px;
+    border-radius:11px;border:2px solid #EADFC8;background:#FFFFFF;color:#33404F;cursor:pointer}
+  body.night .night-btn{background:#1F2A36;border-color:#3A4757;color:#E6EDF5}
+
+  /* ── 탭 ── */
+  .tabs{font-size:0;margin:8px 0 2px}
+  .tab{display:inline-block;width:33.33%;margin:0;font-family:inherit;font-size:16px;font-weight:800;
+    padding:12px 3px;border:2px solid #EADFC8;border-radius:12px;background:#FFFFFF;color:#77828F;cursor:pointer;text-align:center}
+  .tab.on{background:#5AA9E6;border-color:#5AA9E6;color:#FFFFFF}
+  body.night .tab{background:#1B2430;border-color:#2A3542;color:#93A1B0}
+  body.night .tab.on{background:#3E86C4;border-color:#3E86C4;color:#FFFFFF}
+
+  .linkrow{margin:8px 0 2px}
+  .extlink{display:block;text-align:center;padding:12px 8px;border-radius:12px;background:#EFEBFF;color:#5B4BC4;
+    font-weight:800;font-size:15px;text-decoration:none;border:2px solid #D9D0FF}
+  body.night .extlink{background:#241F47;color:#C9BEFF;border-color:#3A3270}
+
+  /* ── 카드 ── */
+  .card{background:#FFFFFF;border:2px solid #F0E4CE;border-radius:16px;padding:14px;margin:10px 0}
+  body.night .card{background:#18202B;border-color:#2A3542}
+  .cardtitle{font-size:17px;font-weight:900;margin-bottom:8px}
+  .subline{font-size:13px;font-weight:700;color:#77828F;margin:-4px 0 8px}
+  body.night .subline{color:#93A1B0}
+  .subtxt{color:#77828F}
+  body.night .subtxt{color:#93A1B0}
+  .foot{text-align:center;font-size:12px;color:#9AA5B1;margin:14px 0 6px}
+  body.night .foot{color:#7B8794}
+
+  /* ── 색 톤 (파스텔) ── */
+  .tone-sky{background:#E6F5FC;color:#1B6A93;border-color:#BFE3F5}
+  .tone-peach{background:#FFEFE3;color:#B5541F;border-color:#FFD5BC}
+  .tone-mint{background:#E2F7EF;color:#1B7A5C;border-color:#B9EAD8}
+  .tone-lav{background:#EFEBFF;color:#5B4BC4;border-color:#D9D0FF}
+  .tone-yellow{background:#FFF6D9;color:#8A6300;border-color:#F5E1A0}
+  .tone-pink{background:#FFE8EE;color:#B23C5C;border-color:#FFC6D4}
+  .tone-dol{background:#ECEFF3;color:#55677A;border-color:#D7DEE6}
+  body.night .tone-sky{background:#173243;color:#8FD4F5;border-color:#22506A}
+  body.night .tone-peach{background:#3B2A1E;color:#FFB48A;border-color:#5C412E}
+  body.night .tone-mint{background:#16362C;color:#7AD3B4;border-color:#245545}
+  body.night .tone-lav{background:#241F47;color:#C9BEFF;border-color:#3A3270}
+  body.night .tone-yellow{background:#3A3016;color:#FFD76E;border-color:#5A4A22}
+  body.night .tone-pink{background:#3A2029;color:#FF9BB3;border-color:#5C3240}
+  body.night .tone-dol{background:#222C37;color:#AAB8C6;border-color:#33414F}
+
+  /* ── 히어로 (시계 + 지금 뭐 할 시간?) ── */
+  .clockline{font-size:0;overflow:hidden}
+  .clock{display:inline-block;font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1;
+    font-variant-numeric:tabular-nums}
+  .secwrap{display:inline-block;margin-left:6px;font-size:20px;font-weight:800;color:#77828F;vertical-align:bottom;padding-bottom:6px}
+  body.night .secwrap{color:#93A1B0}
+  .seclbl{font-size:12px;margin-left:2px}
+  .datetext{float:right;text-align:right;font-size:15px;font-weight:700;color:#77828F;padding-top:8px;line-height:1.4}
+  body.night .datetext{color:#93A1B0}
+  .nowbox{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid #BFE3F5}
+  .nowlabel{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.9}
+  .nowtitle{font-size:28px;font-weight:900;line-height:1.25;margin:2px 0}
+  .nowsub{font-size:15px;font-weight:700}
+  .nownext{font-size:13.5px;font-weight:700;margin-top:6px;opacity:.85}
+  .bar{height:10px;background:rgba(0,0,0,0.08);border-radius:5px;margin-top:8px;overflow:hidden}
+  .barfill{height:10px;background:#5AA9E6;width:0%}
+  .nowbox .barfill{background-color:currentColor}
+  body.night .bar{background:#233240}
+
+  /* ── 오늘 학교 카드 ── */
+  .slotrow{border-radius:10px;padding:7px 10px;margin-bottom:5px;font-size:14.5px;border:2px solid transparent}
+  .slotrow .st{display:inline-block;width:94px;font-size:13px;font-weight:800;opacity:.85}
+  .slotrow .tag{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;
+    background:rgba(255,255,255,0.65);margin-left:4px}
+  body.night .slotrow .tag{background:rgba(0,0,0,0.3)}
+  .slotrow .snote{font-size:12.5px;font-weight:700;opacity:.85;margin-left:4px}
+  .slotrow.cur{box-shadow:0 0 0 2px rgba(255,255,255,0.45)}
+  .slotrow .nowtag{display:inline-block;font-size:11.5px;font-weight:900;padding:1px 7px;border-radius:8px;
+    background:#33404F;color:#FFFFFF;margin-left:6px}
+  body.night .slotrow .nowtag{background:#E6EDF5;color:#0F141A}
+  .teukbox{border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;border:2px solid transparent}
+  .bigmsg{font-size:20px;font-weight:800;line-height:1.4}
+  .nextschool{margin-top:8px;font-size:14.5px;font-weight:700;color:#77828F}
+  body.night .nextschool{color:#93A1B0}
+  .dd{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:9px;background:#FFE8EE;color:#B23C5C;font-weight:900}
+  body.night .dd{background:#3A2029;color:#FF9BB3}
+
+  /* ── 미션 & 타이머 ── */
+  .mprog{font-size:14px;font-weight:800;color:#77828F;margin-left:8px}
+  body.night .mprog{color:#93A1B0}
+  .mgrid{font-size:0}
+  .mission{display:inline-block;vertical-align:top;font-size:15px;width:100%;
+    border:2px solid #F0E4CE;border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#FFFDF8}
+  body.night .mission{background:#141B24;border-color:#2A3542}
+  .mission.done{background:#E2F7EF;border-color:#B9EAD8}
+  body.night .mission.done{background:#16362C;border-color:#245545}
+  @media (min-width:620px){
+    .mission{width:48.5%}
+    .mission.left{margin-right:3%}
+  }
+  .mrow{font-size:0}
+  .chk{display:inline-block;vertical-align:middle;width:42px;height:42px;border-radius:12px;border:3px solid #C9D4DF;
+    background:#FFFFFF;color:transparent;font-size:24px;line-height:34px;text-align:center;font-weight:900;
+    padding:0;cursor:pointer;font-family:inherit}
+  .chk.on{background:#5BC49A;border-color:#5BC49A;color:#FFFFFF}
+  body.night .chk{background:#1B2430;border-color:#3A4757}
+  body.night .chk.on{background:#3E9E7C;border-color:#3E9E7C}
+  .mname{display:inline-block;vertical-align:middle;font-size:18px;font-weight:900;margin-left:8px}
+  .mdur{display:inline-block;vertical-align:middle;font-size:13px;font-weight:800;color:#77828F;margin-left:6px}
+  body.night .mdur{color:#93A1B0}
+  .mtime{font-size:38px;font-weight:900;letter-spacing:-1px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .mission.running .mtime{color:#E0642E}
+  body.night .mission.running .mtime{color:#FF9B6A}
+  .mbtns{font-size:0}
+  .btn{display:inline-block;vertical-align:middle;font-family:inherit;font-size:15px;font-weight:800;
+    padding:10px 10px;margin:0 4px 4px 0;border-radius:10px;border:2px solid #D5DEE8;background:#FFFFFF;
+    color:#33404F;cursor:pointer;min-width:62px}
+  body.night .btn{background:#1F2A36;border-color:#3A4757;color:#E6EDF5}
+  .btn.pri{background:#5AA9E6;border-color:#5AA9E6;color:#FFFFFF}
+  .btn.pri.pause{background:#FFB48A;border-color:#FFB48A;color:#7A3A12}
+
+  /* ── 타임라인 ── */
+  .tlwrap{border-radius:12px;border:2px solid transparent;margin-bottom:3px}
+  .tlwrap.now{box-shadow:0 0 0 2px rgba(255,255,255,0.45)}
+  .tlrow{display:table;width:100%;font-size:0}
+  .tltime{display:table-cell;width:92px;padding:8px 6px 8px 10px;font-size:13px;font-weight:800;vertical-align:top;line-height:1.3}
+  .tlbody{display:table-cell;padding:8px 10px 8px 4px;vertical-align:top;font-size:15px}
+  .tlemoji{font-size:16px}
+  .tltitle{font-weight:800}
+  .tlnote{display:block;font-size:12.5px;font-weight:700;opacity:.8}
+  .tlnow{display:inline-block;font-size:11.5px;font-weight:900;padding:1px 7px;border-radius:8px;
+    background:#33404F;color:#FFFFFF;margin-left:6px}
+  body.night .tlnow{background:#E6EDF5;color:#0F141A}
+
+  /* ── 주간 시간표 ── */
+  .callout{border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;border:2px solid transparent}
+  .week{font-size:0}
+  .daycol{display:inline-block;vertical-align:top;font-size:15px;width:100%;margin-bottom:10px}
+  @media (min-width:780px){
+    .daycol{width:19.2%;margin-right:1%}
+    .daycol.last{margin-right:0}
+  }
+  .daycard{border:2px solid #F0E4CE;border-radius:14px;background:#FFFFFF;padding-bottom:4px;overflow:hidden}
+  body.night .daycard{background:#18202B;border-color:#2A3542}
+  .daycol.today .daycard{border-color:#5AA9E6;box-shadow:0 0 0 2px #BFE3F5}
+  body.night .daycol.today .daycard{border-color:#5AA9E6;box-shadow:0 0 0 2px #22506A}
+  .dayhead{padding:8px 10px;font-size:17px;font-weight:900;background:#F7F0E2;border-bottom:2px solid #F0E4CE;overflow:hidden}
+  body.night .dayhead{background:#1F2A36;border-bottom-color:#2A3542}
+  .dayhead .out{float:right;font-size:11.5px;font-weight:800;padding:3px 6px;border-radius:8px;
+    background:#EFEBFF;color:#5B4BC4;margin-top:2px}
+  .dayhead .out.swim{background:#E6F5FC;color:#1B6A93}
+  body.night .dayhead .out{background:#241F47;color:#C9BEFF}
+  body.night .dayhead .out.swim{background:#173243;color:#8FD4F5}
+  .slot{margin:5px;padding:5px 7px;border-radius:9px;font-size:13px;line-height:1.3}
+  .slrow{display:table;width:100%}
+  .ss{display:table-cell;width:72px;font-size:11.5px;font-weight:800;vertical-align:top;white-space:nowrap;opacity:.9}
+  .sn{display:table-cell;font-weight:800;vertical-align:top;font-size:13.5px}
+  .sn small{display:block;font-size:11px;font-weight:700;opacity:.85}
+  .legend{font-size:0;margin-top:8px}
+  .lg{display:inline-block;font-size:12.5px;font-weight:700;color:#77828F;margin:0 12px 4px 0}
+  body.night .lg{color:#93A1B0}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+  .dot.m{background:#7AD3B4}.dot.p{background:#FFB48A}.dot.l{background:#B6A6F0}.dot.y{background:#FFD76E}.dot.d{background:#AAB8C6}
+  .notes{margin:0;padding-left:18px;font-size:14px;line-height:1.55;font-weight:600}
+  .notes li{margin-bottom:6px}
+
+  /* ── 퀘스트 월드 (ES5 경량 퀴즈) ── */
+  .qtop{font-size:0;margin-bottom:8px}
+  .qstat{display:inline-block;font-size:15px;font-weight:800;padding:5px 10px;margin:0 6px 4px 0;border-radius:10px;
+    background:#FFF6D9;color:#7A5B00;border:1px solid #F5E1A0}
+  body.night .qstat{background:#3A3016;color:#FFD76E;border-color:#5A4A22}
+  .qbarText{font-size:12.5px;color:#77828F;margin-top:3px;font-weight:700}
+  body.night .qbarText{color:#93A1B0}
+  .qmodes{font-size:0;margin:10px 0 4px}
+  .qmode{display:inline-block;font-family:inherit;font-size:15px;font-weight:800;width:49%;margin:0 1% 2% 0;
+    padding:12px 4px;border-radius:12px;border:2px solid #D5DEE8;background:#FFFFFF;color:#33404F;cursor:pointer}
+  .qmode.on{background:#5AA9E6;border-color:#5AA9E6;color:#FFFFFF}
+  body.night .qmode{background:#1F2A36;border-color:#3A4757;color:#E6EDF5}
+  body.night .qmode.on{background:#3E86C4;border-color:#3E86C4;color:#FFFFFF}
+  .qpicker{font-size:0;margin:4px 0}
+  .chip{display:inline-block;font-family:inherit;font-size:14px;font-weight:800;margin:0 5px 5px 0;
+    padding:8px 12px;border-radius:10px;border:2px solid #D5DEE8;background:#FFFFFF;color:#33404F;cursor:pointer}
+  .chip.on{background:#EFEBFF;border-color:#B6A6F0;color:#5B4BC4}
+  body.night .chip{background:#1F2A36;border-color:#3A4757;color:#E6EDF5}
+  body.night .chip.on{background:#241F47;border-color:#8E7DE0;color:#C9BEFF}
+  .qidle{font-size:15px;color:#77828F;padding:10px 2px}
+  body.night .qidle{color:#93A1B0}
+  .qmeta{font-size:0;margin-bottom:4px}
+  #qLabel{display:inline-block;font-size:14px;font-weight:800;color:#77828F;width:75%;vertical-align:middle}
+  body.night #qLabel{color:#93A1B0}
+  #qProgress{display:inline-block;font-size:14px;font-weight:800;color:#77828F;width:25%;text-align:right;vertical-align:middle}
+  body.night #qProgress{color:#93A1B0}
+  .qmain{font-size:44px;font-weight:900;text-align:center;letter-spacing:-1px;padding:14px 6px 10px;line-height:1.2;word-break:keep-all}
+  .qchoices{font-size:0;margin-top:4px}
+  .choice{display:inline-block;font-family:inherit;font-size:22px;font-weight:900;width:48%;margin:0 2% 8px 0;
+    padding:16px 6px;border-radius:14px;border:3px solid #D5DEE8;background:#FFFFFF;color:#33404F;cursor:pointer;min-height:64px;vertical-align:top}
+  body.night .choice{background:#1F2A36;border-color:#3A4757;color:#E6EDF5}
+  .choice.correct{background:#5BC49A;border-color:#5BC49A;color:#FFFFFF}
+  .choice.wrong{background:#FF9BB3;border-color:#FF9BB3;color:#FFFFFF}
+  .qfb{margin-top:4px;font-size:0}
+  .qmsg{display:inline-block;font-size:18px;font-weight:800;margin-right:10px;padding:8px 0;vertical-align:middle}
+  .qfb.ok .qmsg{color:#1B7A5C}
+  .qfb.no .qmsg{color:#B23C5C}
+  body.night .qfb.ok .qmsg{color:#7AD3B4}
+  body.night .qfb.no .qmsg{color:#FF9BB3}
+  .qfb .btn{font-size:17px;vertical-align:middle}
+  .qempty{font-size:14px;color:#77828F;padding:6px 0}
+  body.night .qempty{color:#93A1B0}
+  .wrow{font-size:14.5px;padding:6px 8px;border-radius:8px;background:#F7F2E7;margin-bottom:4px;font-weight:700}
+  body.night .wrow{background:#1F2A36}
+  .noteText{font-size:13.5px;color:#77828F;font-weight:600;line-height:1.55}
+  body.night .noteText{color:#93A1B0}
+
+  /* ── 타이머 완료 배너 ── */
+  .banner{position:fixed;left:0;right:0;top:0;z-index:50;background:#FFF1B8;border-bottom:4px solid #F0C24B;
+    color:#5E4200;padding:14px 12px;font-size:19px;font-weight:900;text-align:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.18)}
+  body.night .banner{background:#4A3A10;border-bottom-color:#C79A2A;color:#FFE9A8}
+  .banner button{display:inline-block;margin-left:10px;font-family:inherit;font-size:17px;font-weight:900;
+    padding:10px 18px;border-radius:12px;border:none;background:#F0A21B;color:#FFFFFF;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="banner" class="banner hidden">
+  <span id="bannerText"></span>
+  <button type="button" id="bannerClose">확인 ✓</button>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <button type="button" id="nightBtn" class="night-btn">🌙 야간 모드</button>
+    <div class="brand">⛄ 선오 겨울방학 대시보드</div>
+  </div>
+
+  <div class="tabs" id="mainTabs">
+    <button type="button" class="tab on" data-view="today">🏠 오늘</button>
+    <button type="button" class="tab" data-view="week">📅 주간 시간표</button>
+    <button type="button" class="tab" data-view="quest">⚔️ 퀘스트 월드</button>
+  </div>
+
+  <div class="linkrow">
+    <a class="extlink" href="https://idssangko-maker.github.io/seono-quest/" target="_blank">🚀 선오의 퀘스트 월드 (원본) 열기</a>
+  </div>
+
+  <!-- ═══════════ 오늘 ═══════════ -->
+  <div id="view-today" class="view">
+    <div class="card hero">
+      <div class="clockline">
+        <span class="clock" id="bigClock">--:--</span>
+        <span class="secwrap"><span id="bigSec">00</span><span class="seclbl">초</span></span>
+        <span class="datetext" id="bigDate"></span>
+      </div>
+      <div class="nowbox tone-sky" id="nowBox">
+        <div class="nowlabel">⏰ 지금 뭐 할 시간?</div>
+        <div class="nowtitle" id="nowTitle">불러오는 중...</div>
+        <div class="nowsub" id="nowSub"></div>
+        <div class="bar"><div class="barfill" id="nowFill"></div></div>
+        <div class="nownext" id="nowNext"></div>
+      </div>
+    </div>
+
+    <div class="card" id="todaySchool"></div>
+
+    <div class="card" id="missionsCard">
+      <div class="cardtitle">✅ 오늘 미션 <span class="mprog" id="missionProgress">오늘 0 / 4개 완료</span></div>
+      <div class="mgrid">
+        <div class="mission left" id="ms-milk">
+          <div class="mrow">
+            <button type="button" class="chk" id="chk-milk" data-chk="milk" aria-label="밀크티 완료">✓</button>
+            <span class="mname">🍵 밀크티</span><span class="mdur">40분</span>
+          </div>
+          <div class="mtime" id="tm-milk">40:00</div>
+          <div class="mbtns">
+            <button type="button" class="btn pri" id="tg-milk" data-m="milk" data-act="toggle">▶ 시작</button>
+            <button type="button" class="btn" data-m="milk" data-act="minus">−5분</button>
+            <button type="button" class="btn" data-m="milk" data-act="plus">+5분</button>
+            <button type="button" class="btn" data-m="milk" data-act="reset">↺ 초기화</button>
+          </div>
+        </div>
+        <div class="mission" id="ms-math">
+          <div class="mrow">
+            <button type="button" class="chk" id="chk-math" data-chk="math" aria-label="수학 문제집 완료">✓</button>
+            <span class="mname">✏️ 수학 문제집</span><span class="mdur">20분</span>
+          </div>
+          <div class="mtime" id="tm-math">20:00</div>
+          <div class="mbtns">
+            <button type="button" class="btn pri" id="tg-math" data-m="math" data-act="toggle">▶ 시작</button>
+            <button type="button" class="btn" data-m="math" data-act="minus">−5분</button>
+            <button type="button" class="btn" data-m="math" data-act="plus">+5분</button>
+            <button type="button" class="btn" data-m="math" data-act="reset">↺ 초기화</button>
+          </div>
+        </div>
+        <div class="mission left" id="ms-free">
+          <div class="mrow">
+            <button type="button" class="chk" id="chk-free" data-chk="free" aria-label="자유시간 완료">✓</button>
+            <span class="mname">🎮 자유시간</span><span class="mdur">60분</span>
+          </div>
+          <div class="mtime" id="tm-free">60:00</div>
+          <div class="mbtns">
+            <button type="button" class="btn pri" id="tg-free" data-m="free" data-act="toggle">▶ 시작</button>
+            <button type="button" class="btn" data-m="free" data-act="minus">−5분</button>
+            <button type="button" class="btn" data-m="free" data-act="plus">+5분</button>
+            <button type="button" class="btn" data-m="free" data-act="reset">↺ 초기화</button>
+          </div>
+        </div>
+        <div class="mission" id="ms-read">
+          <div class="mrow">
+            <button type="button" class="chk" id="chk-read" data-chk="read" aria-label="자기 전 독서 완료">✓</button>
+            <span class="mname">📖 자기 전 독서</span><span class="mdur">30분</span>
+          </div>
+          <div class="mtime" id="tm-read">30:00</div>
+          <div class="mbtns">
+            <button type="button" class="btn pri" id="tg-read" data-m="read" data-act="toggle">▶ 시작</button>
+            <button type="button" class="btn" data-m="read" data-act="minus">−5분</button>
+            <button type="button" class="btn" data-m="read" data-act="plus">+5분</button>
+            <button type="button" class="btn" data-m="read" data-act="reset">↺ 초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cardtitle">🕐 오늘 하루 일과</div>
+      <div id="timeline"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 주간 시간표 ═══════════ -->
+  <div id="view-week" class="view hidden">
+    <div class="card">
+      <div class="cardtitle">📅 겨울방학 주간 시간표 (늘봄4실 기준)</div>
+      <div class="subline">2027-01-04(월) 시작 · 입실 08:45 · 월·수·금 16:00 하교 / 화·목 15:25 하교(수영)</div>
+      <div class="callout tone-lav" id="weekTeuk"></div>
+      <div class="week" id="weekGrid"></div>
+      <div class="legend">
+        <span class="lg"><i class="dot m"></i>무상(늘봄)</span>
+        <span class="lg"><i class="dot p"></i>유상 방과후</span>
+        <span class="lg"><i class="dot l"></i>특색 방과후</span>
+        <span class="lg"><i class="dot y"></i>점심</span>
+        <span class="lg"><i class="dot d"></i>돌봄</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardtitle">📌 알아두기</div>
+      <ul class="notes">
+        <li><b>13:00~14:30 특색 방과후</b> — 1/4~1/15 <b>드론 및 코딩</b>: 6-2 교실(4층)에 모여서 강당으로 이동, <b>엘리베이터 사용 금지</b>(계단 이용) / 1/18~1/22 <b>AI로 나만의 자료 만들기</b>: 5-2 교실(5층)</li>
+        <li><b>금요일 09:00 영재바둑 1부</b>는 무상 놀이음악과 같은 시간이라, 놀이음악 대신 영재바둑이 들어가 있어.</li>
+        <li><b>수요일 메이커코딩</b>은 11:10~12:10반 기준! (10:00~11:00반이면 창의미술과 겹쳐)</li>
+        <li>화·목 하교는 <b>15:25(수영)</b>로 넣었어. 종이 관리카드의 15:20과 다르면 알려 줘!</li>
+        <li>안내문 연도가 2026년으로 적혀 있던 건 2027년 1월 오타로 보고 있어.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════ 퀘스트 월드 ═══════════ -->
+  <div id="view-quest" class="view hidden">
+    <div class="card">
+      <div class="qtop">
+        <span class="qstat">⭐ 별 <b id="qStars">0</b></span>
+        <span class="qstat">Lv.<b id="qLv">1</b></span>
+        <span class="qstat">XP <b id="qXp">0</b></span>
+        <span class="qstat" id="qDaily">오늘 0문제</span>
+      </div>
+      <div class="bar"><div class="barfill" id="qXpFill" style="width:0%"></div></div>
+      <div class="qbarText" id="qXpBarText">0 / 100 XP</div>
+      <div id="qModes" class="qmodes"></div>
+      <div id="qPicker" class="qpicker"></div>
+      <div id="qIdle" class="qidle">위에서 과목을 골라 시작해 봐! 문제 10개를 다 풀면 보너스 별을 받아 ⭐</div>
+      <div id="qStage" class="hidden">
+        <div class="qmeta"><span id="qLabel"></span><span id="qProgress">1 / 10</span></div>
+        <div class="qmain" id="qMain"></div>
+        <div class="qchoices" id="qChoices"></div>
+        <div class="qfb" id="qFb"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardtitle">📝 다시 보면 좋은 문제</div>
+      <div id="qWrong"></div>
+    </div>
+    <div class="card">
+      <div class="noteText">이 퀘스트 월드는 넥서스 7(안드로이드 6)에서도 돌아가는 가벼운 버전이야. 별·XP는 이 태블릿에만 저장돼.<br>아이폰에서 쓰는 원래 <b>선오의 퀘스트 월드</b>(아바타 상점·쿠폰·통계 포함)는 위의 🚀 버튼으로 열 수 있어!</div>
+    </div>
+  </div>
+
+  <div class="foot">2026-12-30 · 넥서스 7(안드로이드 6.0.1) 전용 가벼운 버전 · 기록은 이 기기에만 저장돼요</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 기존 seono-quest 데이터 (영어 단어 70개 · 한자 7·8급 150자) ===== */
+  var ENG_WORDS = [
+  // 동물
+  { en: "cat", ko: "고양이", cat: "동물", ph: "c_t", ans: "a" },
+  { en: "dog", ko: "강아지", cat: "동물", ph: "d_g", ans: "o" },
+  { en: "pig", ko: "돼지", cat: "동물", ph: "p_g", ans: "i" },
+  { en: "lion", ko: "사자", cat: "동물", ph: "l_on", ans: "i" },
+  { en: "tiger", ko: "호랑이", cat: "동물", ph: "t_ger", ans: "i" },
+  { en: "bear", ko: "곰", cat: "동물", ph: "b_ar", ans: "e" },
+  { en: "bird", ko: "새", cat: "동물", ph: "b_rd", ans: "i" },
+  { en: "fish", ko: "물고기", cat: "동물", ph: "f_sh", ans: "i" },
+  { en: "frog", ko: "개구리", cat: "동물", ph: "fr_g", ans: "o" },
+  { en: "duck", ko: "오리", cat: "동물", ph: "d_ck", ans: "u" },
+  { en: "rabbit", ko: "토끼", cat: "동물", ph: "r_bbit", ans: "a" },
+  { en: "monkey", ko: "원숭이", cat: "동물", ph: "m_nkey", ans: "o" },
+  // 음식
+  { en: "apple", ko: "사과", cat: "음식", ph: "_pple", ans: "a" },
+  { en: "banana", ko: "바나나", cat: "음식", ph: "b_nana", ans: "a" },
+  { en: "milk", ko: "우유", cat: "음식", ph: "m_lk", ans: "i" },
+  { en: "bread", ko: "빵", cat: "음식", ph: "br_ad", ans: "e" },
+  { en: "cake", ko: "케이크", cat: "음식", ph: "c_ke", ans: "a" },
+  { en: "water", ko: "물", cat: "음식", ph: "w_ter", ans: "a" },
+  { en: "egg", ko: "달걀", cat: "음식", ph: "_gg", ans: "e" },
+  { en: "rice", ko: "밥", cat: "음식", ph: "r_ce", ans: "i" },
+  { en: "pizza", ko: "피자", cat: "음식", ph: "p_zza", ans: "i" },
+  { en: "grape", ko: "포도", cat: "음식", ph: "gr_pe", ans: "a" },
+  // 색깔
+  { en: "red", ko: "빨간색", cat: "색깔", ph: "r_d", ans: "e" },
+  { en: "blue", ko: "파란색", cat: "색깔", ph: "bl_e", ans: "u" },
+  { en: "green", ko: "초록색", cat: "색깔", ph: "gr_en", ans: "e" },
+  { en: "yellow", ko: "노란색", cat: "색깔", ph: "y_llow", ans: "e" },
+  { en: "black", ko: "검은색", cat: "색깔", ph: "bl_ck", ans: "a" },
+  { en: "white", ko: "하얀색", cat: "색깔", ph: "wh_te", ans: "i" },
+  { en: "pink", ko: "분홍색", cat: "색깔", ph: "p_nk", ans: "i" },
+  // 숫자
+  { en: "one", ko: "하나 (1)", cat: "숫자", ph: "_ne", ans: "o" },
+  { en: "two", ko: "둘 (2)", cat: "숫자", ph: "tw_", ans: "o" },
+  { en: "three", ko: "셋 (3)", cat: "숫자", ph: "thr_e", ans: "e" },
+  { en: "four", ko: "넷 (4)", cat: "숫자", ph: "f_ur", ans: "o" },
+  { en: "five", ko: "다섯 (5)", cat: "숫자", ph: "f_ve", ans: "i" },
+  { en: "six", ko: "여섯 (6)", cat: "숫자", ph: "s_x", ans: "i" },
+  { en: "seven", ko: "일곱 (7)", cat: "숫자", ph: "s_ven", ans: "e" },
+  { en: "eight", ko: "여덟 (8)", cat: "숫자", ph: "_ight", ans: "e" },
+  { en: "nine", ko: "아홉 (9)", cat: "숫자", ph: "n_ne", ans: "i" },
+  { en: "ten", ko: "열 (10)", cat: "숫자", ph: "t_n", ans: "e" },
+  // 가족 & 사람
+  { en: "mom", ko: "엄마", cat: "가족", ph: "m_m", ans: "o" },
+  { en: "dad", ko: "아빠", cat: "가족", ph: "d_d", ans: "a" },
+  { en: "friend", ko: "친구", cat: "사람", ph: "fr_end", ans: "i" },
+  { en: "teacher", ko: "선생님", cat: "사람", ph: "t_acher", ans: "e" },
+  { en: "boy", ko: "남자아이", cat: "사람", ph: "b_y", ans: "o" },
+  { en: "girl", ko: "여자아이", cat: "사람", ph: "g_rl", ans: "i" },
+  // 학교 & 물건
+  { en: "book", ko: "책", cat: "학교", ph: "b_ok", ans: "o" },
+  { en: "pen", ko: "펜", cat: "학교", ph: "p_n", ans: "e" },
+  { en: "bag", ko: "가방", cat: "학교", ph: "b_g", ans: "a" },
+  { en: "desk", ko: "책상", cat: "학교", ph: "d_sk", ans: "e" },
+  { en: "chair", ko: "의자", cat: "학교", ph: "ch_ir", ans: "a" },
+  { en: "school", ko: "학교", cat: "학교", ph: "sch_ol", ans: "o" },
+  { en: "ball", ko: "공", cat: "놀이", ph: "b_ll", ans: "a" },
+  { en: "game", ko: "게임", cat: "놀이", ph: "g_me", ans: "a" },
+  // 자연 & 날씨
+  { en: "sun", ko: "해 / 태양", cat: "자연", ph: "s_n", ans: "u" },
+  { en: "moon", ko: "달", cat: "자연", ph: "m_on", ans: "o" },
+  { en: "star", ko: "별", cat: "자연", ph: "st_r", ans: "a" },
+  { en: "tree", ko: "나무", cat: "자연", ph: "tr_e", ans: "e" },
+  { en: "sky", ko: "하늘", cat: "자연", ph: "sk_", ans: "y" },
+  { en: "rain", ko: "비", cat: "자연", ph: "r_in", ans: "a" },
+  { en: "snow", ko: "눈", cat: "자연", ph: "sn_w", ans: "o" },
+  // 동작 & 인사
+  { en: "run", ko: "달리다", cat: "동작", ph: "r_n", ans: "u" },
+  { en: "jump", ko: "점프하다", cat: "동작", ph: "j_mp", ans: "u" },
+  { en: "eat", ko: "먹다", cat: "동작", ph: "_at", ans: "e" },
+  { en: "sleep", ko: "자다", cat: "동작", ph: "sl_ep", ans: "e" },
+  { en: "play", ko: "놀다", cat: "동작", ph: "pl_y", ans: "a" },
+  { en: "happy", ko: "행복한", cat: "기분", ph: "h_ppy", ans: "a" },
+  { en: "good", ko: "좋은", cat: "기분", ph: "g_od", ans: "o" },
+  { en: "big", ko: "큰", cat: "모양", ph: "b_g", ans: "i" },
+  { en: "small", ko: "작은", cat: "모양", ph: "sm_ll", ans: "a" },
+  { en: "fast", ko: "빠른", cat: "모양", ph: "f_st", ans: "a" }
+];
+  var HANJA_LIST = [
+  // 8급 (50자)
+  { ch: "校", r: "학교 교", g: 8 }, { ch: "敎", r: "가르칠 교", g: 8 }, { ch: "九", r: "아홉 구", g: 8 },
+  { ch: "國", r: "나라 국", g: 8 }, { ch: "軍", r: "군사 군", g: 8 }, { ch: "金", r: "쇠 금 / 성 김", g: 8 },
+  { ch: "南", r: "남녘 남", g: 8 }, { ch: "女", r: "계집 녀", g: 8 }, { ch: "年", r: "해 년", g: 8 },
+  { ch: "大", r: "큰 대", g: 8 }, { ch: "東", r: "동녘 동", g: 8 }, { ch: "六", r: "여섯 륙", g: 8 },
+  { ch: "萬", r: "일만 만", g: 8 }, { ch: "母", r: "어미 모", g: 8 }, { ch: "木", r: "나무 목", g: 8 },
+  { ch: "門", r: "문 문", g: 8 }, { ch: "民", r: "백성 민", g: 8 }, { ch: "白", r: "흰 백", g: 8 },
+  { ch: "父", r: "아비 부", g: 8 }, { ch: "北", r: "북녘 북", g: 8 }, { ch: "四", r: "넉 사", g: 8 },
+  { ch: "山", r: "뫼 산", g: 8 }, { ch: "三", r: "석 삼", g: 8 }, { ch: "生", r: "날 생", g: 8 },
+  { ch: "西", r: "서녘 서", g: 8 }, { ch: "先", r: "먼저 선", g: 8 }, { ch: "小", r: "작을 소", g: 8 },
+  { ch: "水", r: "물 수", g: 8 }, { ch: "室", r: "집 실", g: 8 }, { ch: "十", r: "열 십", g: 8 },
+  { ch: "五", r: "다섯 오", g: 8 }, { ch: "王", r: "임금 왕", g: 8 }, { ch: "外", r: "바깥 외", g: 8 },
+  { ch: "月", r: "달 월", g: 8 }, { ch: "二", r: "두 이", g: 8 }, { ch: "人", r: "사람 인", g: 8 },
+  { ch: "一", r: "한 일", g: 8 }, { ch: "日", r: "날 일", g: 8 }, { ch: "長", r: "길 장", g: 8 },
+  { ch: "弟", r: "아우 제", g: 8 }, { ch: "中", r: "가운데 중", g: 8 }, { ch: "靑", r: "푸를 청", g: 8 },
+  { ch: "寸", r: "마디 촌", g: 8 }, { ch: "七", r: "일곱 칠", g: 8 }, { ch: "土", r: "흙 토", g: 8 },
+  { ch: "八", r: "여덟 팔", g: 8 }, { ch: "韓", r: "나라 한", g: 8 }, { ch: "兄", r: "형 형", g: 8 },
+  { ch: "火", r: "불 화", g: 8 }, { ch: "學", r: "배울 학", g: 8 },
+  // 7급 (100자)
+  { ch: "家", r: "집 가", g: 7 }, { ch: "歌", r: "노래 가", g: 7 }, { ch: "間", r: "사이 간", g: 7 },
+  { ch: "江", r: "강 강", g: 7 }, { ch: "車", r: "수레 거/차", g: 7 }, { ch: "工", r: "장인 공", g: 7 },
+  { ch: "空", r: "빌 공", g: 7 }, { ch: "氣", r: "기운 기", g: 7 }, { ch: "記", r: "기록할 기", g: 7 },
+  { ch: "男", r: "사내 남", g: 7 }, { ch: "內", r: "안 내", g: 7 }, { ch: "農", r: "농사 농", g: 7 },
+  { ch: "答", r: "대답 답", g: 7 }, { ch: "道", r: "길 도", g: 7 }, { ch: "冬", r: "겨울 동", g: 7 },
+  { ch: "動", r: "움직일 동", g: 7 }, { ch: "同", r: "한가지 동", g: 7 }, { ch: "登", r: "오를 등", g: 7 },
+  { ch: "來", r: "올 래", g: 7 }, { ch: "力", r: "힘 력", g: 7 }, { ch: "老", r: "늙을 로", g: 7 },
+  { ch: "里", r: "마을 리", g: 7 }, { ch: "林", r: "수풀 림", g: 7 }, { ch: "立", r: "설 립", g: 7 },
+  { ch: "每", r: "매양 매", g: 7 }, { ch: "面", r: "낯 면", g: 7 }, { ch: "名", r: "이름 명", g: 7 },
+  { ch: "命", r: "목숨 명", g: 7 }, { ch: "問", r: "물을 문", g: 7 }, { ch: "文", r: "글월 문", g: 7 },
+  { ch: "物", r: "물건 물", g: 7 }, { ch: "百", r: "일백 백", g: 7 }, { ch: "夫", r: "지아비 부", g: 7 },
+  { ch: "不", r: "아닐 불", g: 7 }, { ch: "事", r: "일 사", g: 7 }, { ch: "社", r: "모일 사", g: 7 },
+  { ch: "算", r: "셈 산", g: 7 }, { ch: "色", r: "빛 색", g: 7 }, { ch: "書", r: "글 서", g: 7 },
+  { ch: "席", r: "자리 석", g: 7 }, { ch: "姓", r: "성씨 성", g: 7 }, { ch: "世", r: "인간 세", g: 7 },
+  { ch: "少", r: "적을 소", g: 7 }, { ch: "所", r: "바 소", g: 7 }, { ch: "手", r: "손 수", g: 7 },
+  { ch: "數", r: "셈 수", g: 7 }, { ch: "時", r: "때 시", g: 7 }, { ch: "市", r: "저자 시", g: 7 },
+  { ch: "食", r: "밥 식", g: 7 }, { ch: "植", r: "심을 식", g: 7 }, { ch: "心", r: "마음 심", g: 7 },
+  { ch: "安", r: "편안 안", g: 7 }, { ch: "語", r: "말씀 어", g: 7 }, { ch: "然", r: "그럴 연", g: 7 },
+  { ch: "午", r: "낮 오", g: 7 }, { ch: "右", r: "오른 우", g: 7 }, { ch: "育", r: "기를 육", g: 7 },
+  { ch: "音", r: "소리 음", g: 7 }, { ch: "邑", r: "고을 읍", g: 7 }, { ch: "醫", r: "의원 의", g: 7 },
+  { ch: "入", r: "들 입", g: 7 }, { ch: "自", r: "스스로 자", g: 7 }, { ch: "字", r: "글자 자", g: 7 },
+  { ch: "場", r: "마당 장", g: 7 }, { ch: "電", r: "번개 전", g: 7 }, { ch: "前", r: "앞 전", g: 7 },
+  { ch: "全", r: "온전 전", g: 7 }, { ch: "正", r: "바를 정", g: 7 }, { ch: "足", r: "발 족", g: 7 },
+  { ch: "左", r: "왼 좌", g: 7 }, { ch: "主", r: "주인 주", g: 7 }, { ch: "住", r: "살 주", g: 7 },
+  { ch: "重", r: "무거울 중", g: 7 }, { ch: "地", r: "땅 지", g: 7 }, { ch: "紙", r: "종이 지", g: 7 },
+  { ch: "直", r: "곧을 직", g: 7 }, { ch: "川", r: "내 천", g: 7 }, { ch: "天", r: "하늘 천", g: 7 },
+  { ch: "千", r: "일천 천", g: 7 }, { ch: "草", r: "풀 초", g: 7 }, { ch: "村", r: "마을 촌", g: 7 },
+  { ch: "秋", r: "가을 추", g: 7 }, { ch: "春", r: "봄 춘", g: 7 }, { ch: "出", r: "날 출", g: 7 },
+  { ch: "便", r: "편할 편", g: 7 }, { ch: "平", r: "평평할 평", g: 7 }, { ch: "夏", r: "여름 하", g: 7 },
+  { ch: "下", r: "아래 하", g: 7 }, { ch: "漢", r: "한수 한", g: 7 }, { ch: "海", r: "바다 해", g: 7 },
+  { ch: "行", r: "다닐 행", g: 7 }, { ch: "幸", r: "다행 행", g: 7 }, { ch: "向", r: "향할 향", g: 7 },
+  { ch: "活", r: "살 활", g: 7 }, { ch: "休", r: "쉴 휴", g: 7 }, { ch: "訓", r: "가르칠 훈", g: 7 },
+  { ch: "花", r: "꽃 화", g: 7 }, { ch: "話", r: "말씀 화", g: 7 }, { ch: "孝", r: "효도 효", g: 7 },
+  { ch: "後", r: "뒤 후", g: 7 }
+];
+
+  /* ===== 작은 도우미 ===== */
+  function $(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dateKey(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function dnum(d){ return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { window.localStorage.setItem(k, String(v)); } catch(e){} }
+  function num(v, def){
+    if (v === null || v === undefined || v === "") return def;
+    var n = Number(v);
+    return isNaN(n) ? def : n;
+  }
+
+  var DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  var THEME_KEY = "seono_dash_theme";
+  var SCHOOL_START = 20270104;   /* 겨울방학 시간표 시작일 (월~금 등교) */
+  var SCHOOL_END = 20270228;     /* 개학일을 알게 되면 이 값만 고치면 돼 */
+
+  /* ===== 색/시간 도우미 ===== */
+  function fmtHM(mins){
+    mins = ((mins % 1440) + 1440) % 1440;
+    return pad2(Math.floor(mins / 60)) + ":" + pad2(mins % 60);
+  }
+  function fmtMS(sec){
+    if (sec < 0) sec = 0;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return pad2(m) + ":" + pad2(s);
+  }
+  function fmtDur(sec){
+    if (sec < 0) sec = 0;
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    if (h > 0) return h + "시간 " + m + "분";
+    if (m > 0) return m + "분 " + s + "초";
+    return s + "초";
+  }
+
+  /* ===== 날짜 · 학교 일정 ===== */
+  function isSchoolDay(d){
+    var dow = d.getDay();
+    var n = dnum(d);
+    return dow >= 1 && dow <= 5 && n >= SCHOOL_START && n <= SCHOOL_END;
+  }
+  function getTeuk(d){
+    var n = dnum(d);
+    if (n >= 20270104 && n <= 20270115){
+      return { name: "드론 및 코딩", short: "6-2 교실 · 강당", place: "6-2 교실(4층)에 모여서 강당으로 이동 · 엘리베이터 사용 금지(계단 이용)" };
+    }
+    if (n >= 20270118 && n <= 20270122){
+      return { name: "AI로 나만의 자료 만들기", short: "5-2 교실(5층)", place: "5-2 교실(5층) · 올바른 AI 활용과 기기 소중히 다루기" };
+    }
+    return null;
+  }
+
+  /* 학기 중(겨울방학) 평일 시간표 — 늘봄4실 기준 (s,e 는 0시부터 분) */
+  var BASE_SLOTS = {
+    1: [
+      { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
+      { s: 540, e: 585, t: "창의독서", tone: "mint", tag: "무상" },
+      { s: 590, e: 635, t: "놀이한자", tone: "mint", tag: "무상" },
+      { s: 635, e: 720, t: "돌봄", tone: "dol" },
+      { s: 720, e: 780, t: "점심", tone: "yellow" },
+      { s: 780, e: 870, t: "__TEUK__" },
+      { s: 870, e: 960, t: "돌봄", tone: "dol" }
+    ],
+    2: [
+      { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
+      { s: 540, e: 585, t: "놀이메이커보드", tone: "mint", tag: "무상" },
+      { s: 590, e: 635, t: "놀이체육", tone: "mint", tag: "무상" },
+      { s: 635, e: 720, t: "돌봄", tone: "dol" },
+      { s: 720, e: 780, t: "점심", tone: "yellow" },
+      { s: 780, e: 870, t: "__TEUK__" },
+      { s: 870, e: 925, t: "돌봄", tone: "dol" }
+    ],
+    3: [
+      { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
+      { s: 540, e: 585, t: "창의수학", tone: "mint", tag: "무상" },
+      { s: 590, e: 635, t: "창의미술", tone: "mint", tag: "무상" },
+      { s: 635, e: 670, t: "돌봄 (이동 시간)", tone: "dol" },
+      { s: 670, e: 730, t: "메이커코딩 1부", tone: "peach", tag: "유상" },
+      { s: 730, e: 780, t: "점심", tone: "yellow" },
+      { s: 780, e: 870, t: "__TEUK__" },
+      { s: 870, e: 960, t: "돌봄", tone: "dol" }
+    ],
+    4: [
+      { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
+      { s: 540, e: 585, t: "놀이역사", tone: "mint", tag: "무상" },
+      { s: 590, e: 635, t: "놀이무용", tone: "mint", tag: "무상" },
+      { s: 635, e: 720, t: "돌봄", tone: "dol" },
+      { s: 720, e: 780, t: "점심", tone: "yellow" },
+      { s: 780, e: 870, t: "__TEUK__" },
+      { s: 870, e: 925, t: "돌봄", tone: "dol" }
+    ],
+    5: [
+      { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
+      { s: 540, e: 585, t: "영재바둑 1부", tone: "peach", tag: "유상" },
+      { s: 590, e: 635, t: "놀이과학", tone: "mint", tag: "무상" },
+      { s: 635, e: 660, t: "돌봄 (이동 시간)", tone: "dol" },
+      { s: 660, e: 710, t: "생명과학 3부", tone: "peach", tag: "유상" },
+      { s: 720, e: 780, t: "점심", tone: "yellow" },
+      { s: 780, e: 870, t: "__TEUK__" },
+      { s: 870, e: 960, t: "돌봄", tone: "dol" }
+    ]
+  };
+
+  function getDaySlots(d){
+    var base = BASE_SLOTS[d.getDay()];
+    if (!base) return [];
+    var out = [];
+    var teuk = getTeuk(d);
+    for (var i = 0; i < base.length; i++){
+      var sl = base[i];
+      if (sl.t === "__TEUK__"){
+        if (teuk) out.push({ s: sl.s, e: sl.e, t: "특색 방과후 · " + teuk.name, tone: "lav", note: teuk.short, isTeuk: true });
+        else out.push({ s: sl.s, e: sl.e, t: "돌봄", tone: "dol", note: "특색 방과후 없음" });
+      } else {
+        out.push(sl);
+      }
+    }
+    return out;
+  }
+
+  /* ===== 하루 일과 타임라인 (2026-12-29 확정) ===== */
+  function getBlocks(d){
+    var dow = d.getDay();
+    var school = isSchoolDay(d);
+    var n = dnum(d);
+    var b = [];
+    b.push({ s: 450, e: 525, title: school ? "기상 · 아침밥 · 등교" : "기상 · 아침밥", emoji: "🌅", tone: "yellow", kind: "day", sub: school ? "08:45까지 입실!" : "" });
+    if (school){
+      b.push({ s: 525, e: 960, title: "늘봄 · 방과후 학교", emoji: "🏫", tone: "sky", kind: "school", sub: (dow === 2 || dow === 4) ? "오늘은 15:25 하교 · 수영" : "16:00 하교" });
+    } else if (n === 20261230){
+      b.push({ s: 525, e: 960, title: "방학식 (12:50 1교시)", emoji: "🏫", tone: "sky", kind: "day", sub: "오늘은 겨울방학식!" });
+    } else {
+      b.push({ s: 525, e: 960, title: "방학 자유시간", emoji: "🏠", tone: "mint", kind: "day", sub: "학교 없는 날" });
+    }
+    b.push({ s: 960, e: 1020, title: "귀가 · 간식 · 휴식", emoji: "🏠", tone: "mint", kind: "day" });
+    b.push({ s: 1020, e: 1060, title: "밀크티 40분", emoji: "🍵", tone: "peach", kind: "mission", mid: "milk", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 1060, e: 1080, title: "수학 문제집 20분", emoji: "✏️", tone: "lav", kind: "mission", mid: "math", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 1080, e: 1140, title: "저녁밥", emoji: "🍚", tone: "yellow", kind: "day" });
+    b.push({ s: 1140, e: 1200, title: "자유시간 1시간", emoji: "🎮", tone: "mint", kind: "mission", mid: "free", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 1200, e: 1260, title: "씻기 · 양치 · 휴식", emoji: "🛁", tone: "pink", kind: "day" });
+    b.push({ s: 1260, e: 1290, title: "자기 전 독서 30분", emoji: "📖", tone: "lav", kind: "mission", mid: "read", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 1290, e: 450, title: "꿈나라 (잠)", emoji: "🌙", tone: "sky", kind: "sleep", sub: "아침 07:30까지 푹 자자" });
+    return b;
+  }
+
+  var curDayKey = "";
+  var curBlocks = [];
+  var curInfo = null;
+  var lastMin = -1;
+
+  function getNowInfo(now){
+    var mins = now.getHours() * 60 + now.getMinutes();
+    var secs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    var blocks = getBlocks(now);
+    curBlocks = blocks;
+    var bi = blocks.length - 1;
+    var i;
+    for (i = 0; i < blocks.length; i++){
+      var b = blocks[i];
+      var e = b.e > b.s ? b.e : b.e + 1440;
+      var cm = mins;
+      if (e > 1440 && cm < b.e) cm += 1440;
+      if (cm >= b.s && cm < e){ bi = i; break; }
+    }
+    var blk = blocks[bi];
+    var eMin = blk.e > blk.s ? blk.e : blk.e + 1440;
+    var sSec = blk.s * 60;
+    var eSec = eMin * 60;
+    var cSec = secs;
+    if (eSec > 86400 && cSec < sSec) cSec += 86400;
+    var rem = eSec - cSec;
+    var total = eSec - sSec;
+    var out = { blockIndex: bi, tone: blk.tone, emoji: blk.emoji, title: blk.title, sub: blk.sub || "", rem: rem, total: total };
+
+    var nextT = null, nextS = 0, nextEmoji = "📚";
+    if (blk.kind === "school" && isSchoolDay(now)){
+      var slots = getDaySlots(now);
+      var found = null, k;
+      for (k = 0; k < slots.length; k++){
+        if (mins >= slots[k].s && mins < slots[k].e){ found = slots[k]; break; }
+      }
+      if (found){
+        out.title = found.t;
+        out.tone = found.tone;
+        out.emoji = found.tone === "yellow" ? "🍚" : (found.tone === "dol" ? "🏫" : (found.tone === "lav" ? "✨" : "📚"));
+        out.sub = found.isTeuk ? found.note : (found.tag ? found.tag + " 방과후" : (found.tone === "yellow" ? "점심 시간" : "늘봄 돌봄"));
+        out.rem = found.e * 60 - secs;
+        out.total = (found.e - found.s) * 60;
+        if (out.rem < 0) out.rem = 0;
+        for (k = 0; k < slots.length; k++){
+          if (slots[k].s > found.s){ nextT = slots[k].t; nextS = slots[k].s; break; }
+        }
+      } else {
+        out.title = "쉬는 시간";
+        out.tone = "dol";
+        out.emoji = "🏫";
+        out.sub = "";
+        for (k = 0; k < slots.length; k++){
+          if (slots[k].s > mins){
+            nextT = slots[k].t; nextS = slots[k].s;
+            out.rem = nextS * 60 - secs;
+            out.total = 300;
+            break;
+          }
+        }
+        if (out.rem < 0) out.rem = 0;
+      }
+    }
+    if (nextT === null){
+      var nb = blocks[(bi + 1) % blocks.length];
+      nextT = nb.title; nextS = nb.s; nextEmoji = nb.emoji;
+    }
+    out.nextTitle = nextT;
+    out.nextStart = nextS;
+    out.nextEmoji = nextEmoji;
+    return out;
+  }
+
+  function renderNow(now){
+    var info = getNowInfo(now);
+    curInfo = info;
+    $("bigDate").innerHTML = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + DOW[now.getDay()] + "요일";
+    $("nowBox").className = "nowbox tone-" + info.tone;
+    $("nowTitle").textContent = info.emoji + " " + info.title;
+    $("nowSub").textContent = "남은 시간 " + fmtDur(info.rem) + (info.sub ? " · " + info.sub : "");
+    var pct = info.total > 0 ? Math.round((1 - info.rem / info.total) * 100) : 0;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+    $("nowFill").style.width = pct + "%";
+    $("nowNext").textContent = "다음: " + info.nextEmoji + " " + info.nextTitle + " (" + fmtHM(info.nextStart) + ")";
+  }
+
+  /* ===== 타임라인 그리기 ===== */
+  function buildTimeline(now){
+    var blocks = getBlocks(now);
+    var html = "";
+    for (var i = 0; i < blocks.length; i++){
+      var b = blocks[i];
+      html += '<div class="tlwrap" id="tlw-' + i + '">'
+            +   '<div class="tlrow">'
+            +     '<div class="tltime">' + fmtHM(b.s) + '<br>~' + fmtHM(b.e) + '</div>'
+            +     '<div class="tlbody"><span class="tlemoji">' + b.emoji + '</span> <span class="tltitle">' + esc(b.title) + '</span>'
+            +       '<span class="tlnow hidden" id="tln-' + i + '">지금!</span>'
+            +       (b.sub ? '<span class="tlnote">' + esc(b.sub) + '</span>' : '')
+            +     '</div>'
+            +   '</div>'
+            + '</div>';
+    }
+    $("timeline").innerHTML = html;
+  }
+
+  function renderTimelineNow(now){
+    if (!curInfo) return;
+    for (var i = 0; i < curBlocks.length; i++){
+      var w = $("tlw-" + i);
+      if (!w) continue;
+      var nb = $("tln-" + i);
+      if (i === curInfo.blockIndex){
+        w.className = "tlwrap now tone-" + curInfo.tone;
+        if (nb) nb.className = "tlnow";
+      } else {
+        w.className = "tlwrap";
+        if (nb) nb.className = "tlnow hidden";
+      }
+    }
+  }
+
+  /* ===== 오늘의 학교 카드 ===== */
+  function nextSchoolDay(from){
+    var base = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    for (var i = 1; i < 400; i++){
+      var n = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+      if (isSchoolDay(n)) return n;
+    }
+    return null;
+  }
+  function daySummary(d){
+    var slots = getDaySlots(d);
+    var parts = [];
+    for (var i = 0; i < slots.length; i++){
+      var sl = slots[i];
+      if (sl.tone === "mint" || sl.tone === "peach" || sl.isTeuk) parts.push(sl.t);
+    }
+    var dow = d.getDay();
+    parts.push((dow === 2 || dow === 4) ? "15:25 하교(수영)" : "16:00 하교");
+    return DOW[dow] + "요일: " + parts.join(" · ");
+  }
+  function renderSchoolCard(now){
+    var el = $("todaySchool");
+    var dow = now.getDay();
+    if (isSchoolDay(now)){
+      var slots = getDaySlots(now);
+      var mins = now.getHours() * 60 + now.getMinutes();
+      var html = '<div class="cardtitle">🏫 오늘의 학교 시간표 · ' + DOW[dow] + '요일</div>';
+      html += '<div class="subline">늘봄4실 · 입실 08:45 · 하교 ' + ((dow === 2 || dow === 4) ? "15:25 (수영)" : "16:00") + '</div>';
+      for (var i = 0; i < slots.length; i++){
+        var sl = slots[i];
+        var cur = (mins >= sl.s && mins < sl.e);
+        html += '<div class="slotrow tone-' + sl.tone + (cur ? ' cur' : '') + '">'
+              +   '<span class="st">' + fmtHM(sl.s) + '~' + fmtHM(sl.e) + '</span>'
+              +   '<b>' + esc(sl.t) + '</b>'
+              +   (sl.tag ? '<span class="tag">' + sl.tag + '</span>' : '')
+              +   (sl.note ? '<span class="snote">' + esc(sl.note) + '</span>' : '')
+              +   (cur ? '<span class="nowtag">지금</span>' : '')
+              + '</div>';
+      }
+      var t = getTeuk(now);
+      if (t){
+        html += '<div class="teukbox tone-lav"><b>✨ 오늘 13:00~14:30 특색 방과후: ' + esc(t.name) + '</b><br>' + esc(t.place) + '</div>';
+      } else {
+        html += '<div class="teukbox tone-dol">오늘은 특색 방과후 기간이 아니야 (13:00~14:30은 돌봄).</div>';
+      }
+      el.innerHTML = html;
+      return;
+    }
+    var html2 = '<div class="cardtitle">🏫 오늘은 등교일이 아니야</div>';
+    if (dnum(now) === 20261230){
+      html2 += '<div class="bigmsg">오늘은 방학식! 🎉<br>12:50 1교시 시작 — 오늘부터 겨울방학이야.</div>';
+    } else {
+      html2 += '<div class="bigmsg">오늘은 방학 중! 즐겁게 보내자 😊</div>';
+    }
+    var nxt = nextSchoolDay(now);
+    if (nxt){
+      var a = new Date(nxt.getFullYear(), nxt.getMonth(), nxt.getDate());
+      var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var diff = Math.round((a.getTime() - b.getTime()) / 86400000);
+      var nd = nxt.getDay();
+      html2 += '<div class="nextschool">다음 등교일: <b>' + nxt.getFullYear() + '년 ' + (nxt.getMonth() + 1) + '월 ' + nxt.getDate() + '일 (' + DOW[nd] + ')</b>'
+             + (diff > 0 ? '<span class="dd">D-' + diff + '</span>' : '')
+             + '<br>' + esc(daySummary(nxt)) + '</div>';
+    }
+    if (dnum(now) >= SCHOOL_START){
+      html2 += '<div class="nextschool">겨울방학 시간표 기간이 지났어 — 개학일을 확인해 줘!</div>';
+    }
+    el.innerHTML = html2;
+  }
+
+  /* ===== 주간 시간표 ===== */
+  function renderWeek(now){
+    var html = "";
+    var dowToday = now.getDay();
+    for (var dw = 1; dw <= 5; dw++){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (dw - dowToday));
+      var isToday = (dw === dowToday);
+      var slots = getDaySlots(d);
+      var swim = (dw === 2 || dw === 4);
+      html += '<div class="daycol' + (isToday ? ' today' : '') + (dw === 5 ? ' last' : '') + '">';
+      html += '<div class="daycard"><div class="dayhead"><span>' + DOW[dw] + '</span>'
+            + '<span class="out' + (swim ? ' swim' : '') + '">' + (swim ? '15:25 퇴실 · 수영' : '16:00 퇴실') + '</span></div>';
+      html += '<div class="slot tone-dol"><div class="slrow"><span class="ss">08:45</span><span class="sn">입실</span></div></div>';
+      for (var i = 0; i < slots.length; i++){
+        var sl = slots[i];
+        html += '<div class="slot tone-' + sl.tone + '"><div class="slrow"><span class="ss">' + fmtHM(sl.s) + '–' + fmtHM(sl.e) + '</span><span class="sn">'
+              + esc(sl.t)
+              + (sl.tag ? '<small>(' + sl.tag + ')</small>' : '')
+              + (sl.isTeuk && sl.note ? '<small>' + esc(sl.note) + '</small>' : '')
+              + '</span></div></div>';
+      }
+      html += '</div></div>';
+    }
+    $("weekGrid").innerHTML = html;
+
+    var box = $("weekTeuk");
+    var n = dnum(now);
+    var weekend = (now.getDay() === 0 || now.getDay() === 6);
+    if (weekend){
+      box.innerHTML = '<b>주말이라 오늘은 특색 방과후가 없어.</b><br>1/4~1/15 드론 및 코딩 · 1/18~1/22 AI로 나만의 자료 만들기';
+    } else if (n >= 20270104 && n <= 20270115){
+      box.innerHTML = '<b>✨ 오늘(' + (now.getMonth() + 1) + '/' + now.getDate() + ') 13:00~14:30 특색 방과후: 드론 및 코딩</b><br>' + esc(getTeuk(now).place);
+    } else if (n >= 20270118 && n <= 20270122){
+      box.innerHTML = '<b>✨ 오늘(' + (now.getMonth() + 1) + '/' + now.getDate() + ') 13:00~14:30 특색 방과후: AI로 나만의 자료 만들기</b><br>' + esc(getTeuk(now).place);
+    } else {
+      box.innerHTML = '<b>오늘은 특색 방과후 기간이 아니야.</b><br>1/4~1/15: 드론 및 코딩 · 1/18~1/22: AI로 나만의 자료 만들기';
+    }
+  }
+
+  /* ===== 미션 · 타이머 ===== */
+  var MISSIONS = [
+    { id: "milk", emoji: "🍵", name: "밀크티", min: 40 },
+    { id: "math", emoji: "✏️", name: "수학 문제집", min: 20 },
+    { id: "free", emoji: "🎮", name: "자유시간", min: 60 },
+    { id: "read", emoji: "📖", name: "자기 전 독서", min: 30 }
+  ];
+  var checks = { date: "", done: {} };
+  var timers = {};
+  var activeId = null;
+  var endAt = 0;
+  var audioCtx = null;
+
+  function findMission(id){
+    for (var i = 0; i < MISSIONS.length; i++) if (MISSIONS[i].id === id) return MISSIONS[i];
+    return null;
+  }
+  function loadDashState(){
+    var today = dateKey(new Date());
+    var c = null;
+    try { c = JSON.parse(lsGet("seono_dash_checks") || "null"); } catch(e){ c = null; }
+    if (c && c.date === today && c.done) checks = c;
+    else checks = { date: today, done: {} };
+    var tj = null;
+    try { tj = JSON.parse(lsGet("seono_dash_timers") || "null"); } catch(e){ tj = null; }
+    for (var i = 0; i < MISSIONS.length; i++){
+      var m = MISSIONS[i];
+      var total = m.min * 60;
+      var left = total;
+      if (tj && typeof tj[m.id] === "number" && tj[m.id] >= 0 && tj[m.id] <= 10800) left = tj[m.id];
+      timers[m.id] = { total: total, left: left };
+    }
+  }
+  function saveTimers(){
+    var o = {};
+    for (var k in timers){ if (timers.hasOwnProperty(k)) o[k] = timers[k].left; }
+    lsSet("seono_dash_timers", JSON.stringify(o));
+  }
+  function saveChecks(){ lsSet("seono_dash_checks", JSON.stringify(checks)); }
+
+  function updateMissionUI(){
+    for (var i = 0; i < MISSIONS.length; i++){
+      var m = MISSIONS[i];
+      var done = !!checks.done[m.id];
+      var running = (activeId === m.id);
+      var left = timers[m.id].left;
+      $("ms-" + m.id).className = "mission" + ((i === 0 || i === 2) ? " left" : "") + (done ? " done" : "") + (running ? " running" : "");
+      $("chk-" + m.id).className = "chk" + (done ? " on" : "");
+      $("tm-" + m.id).textContent = fmtMS(left);
+      var tg = $("tg-" + m.id);
+      tg.textContent = running ? "Ⅱ 일시정지" : ((left !== timers[m.id].total) ? "▶ 계속" : "▶ 시작");
+      tg.className = "btn pri" + (running ? " pause" : "");
+    }
+  }
+  function updateMissionProgress(){
+    var n = 0;
+    for (var i = 0; i < MISSIONS.length; i++) if (checks.done[MISSIONS[i].id]) n++;
+    $("missionProgress").textContent = (n === MISSIONS.length) ? "🎉 오늘 미션 모두 완료!" : "오늘 " + n + " / " + MISSIONS.length + "개 완료";
+  }
+  function updateTimerText(id){
+    $("tm-" + id).textContent = fmtMS(timers[id].left);
+  }
+
+  function toggleCheck(id){
+    checks.done[id] = !checks.done[id];
+    saveChecks();
+    updateMissionUI();
+    updateMissionProgress();
+  }
+  function ensureAudio(){
+    try {
+      if (audioCtx){
+        if (audioCtx.state === "suspended" && audioCtx.resume) audioCtx.resume();
+        return;
+      }
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    } catch(e){ audioCtx = null; }
+  }
+  function beep(){
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended" && audioCtx.resume) audioCtx.resume();
+      var t0 = audioCtx.currentTime;
+      for (var i = 0; i < 3; i++){
+        var o = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.value = (i === 2) ? 1174 : 880;
+        g.gain.value = 0.18;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(t0 + i * 0.32);
+        o.stop(t0 + i * 0.32 + 0.2);
+      }
+    } catch(e){}
+  }
+  function showBanner(msg){
+    $("bannerText").textContent = msg;
+    $("banner").className = "banner";
+  }
+  function hideBanner(){
+    $("banner").className = "banner hidden";
+  }
+
+  function toggleTimer(id){
+    ensureAudio();
+    var nowMs = (new Date()).getTime();
+    if (activeId === id){
+      timers[id].left = Math.max(0, Math.ceil((endAt - nowMs) / 1000));
+      activeId = null;
+      endAt = 0;
+      saveTimers();
+      updateMissionUI();
+      return;
+    }
+    if (activeId){
+      timers[activeId].left = Math.max(0, Math.ceil((endAt - nowMs) / 1000));
+    }
+    if (timers[id].left <= 0) timers[id].left = timers[id].total;
+    activeId = id;
+    endAt = nowMs + timers[id].left * 1000;
+    saveTimers();
+    updateMissionUI();
+  }
+  function adjustTimer(id, deltaSec){
+    var t = timers[id];
+    var nowMs = (new Date()).getTime();
+    var cur = (activeId === id) ? Math.max(0, Math.ceil((endAt - nowMs) / 1000)) : t.left;
+    var nl = cur + deltaSec;
+    if (nl < 60) nl = 60;
+    if (nl > 10800) nl = 10800;
+    t.left = nl;
+    if (activeId === id) endAt = nowMs + nl * 1000;
+    saveTimers();
+    updateTimerText(id);
+    updateMissionUI();
+  }
+  function resetTimer(id){
+    if (activeId === id){ activeId = null; endAt = 0; }
+    timers[id].left = timers[id].total;
+    saveTimers();
+    updateTimerText(id);
+    updateMissionUI();
+  }
+  function finishTimer(id){
+    var m = findMission(id);
+    activeId = null;
+    endAt = 0;
+    timers[id].left = 0;
+    if (!checks.done[id]) checks.done[id] = true;
+    saveChecks();
+    saveTimers();
+    updateMissionUI();
+    updateMissionProgress();
+    showBanner("🔔 " + m.name + " " + m.min + "분 끝났어! 진짜 멋있다! ⭐");
+    beep();
+  }
+  function updateTimers(now){
+    if (!activeId) return;
+    var t = timers[activeId];
+    var rem = Math.ceil((endAt - now.getTime()) / 1000);
+    if (rem <= 0){
+      t.left = 0;
+      finishTimer(activeId);
+      return;
+    }
+    if (rem !== t.left){
+      t.left = rem;
+      updateTimerText(activeId);
+    }
+  }
+
+  /* ===== 날짜 바뀜 ===== */
+  function onNewDay(now){
+    curDayKey = dateKey(now);
+    checks = { date: curDayKey, done: {} };
+    saveChecks();
+    activeId = null;
+    endAt = 0;
+    for (var i = 0; i < MISSIONS.length; i++){
+      timers[MISSIONS[i].id].left = timers[MISSIONS[i].id].total;
+    }
+    saveTimers();
+    buildTimeline(now);
+    renderSchoolCard(now);
+    renderWeek(now);
+    renderNow(now);
+    renderTimelineNow(now);
+    updateMissionUI();
+    updateMissionProgress();
+  }
+
+  /* ===== 시계 · 메인 틱 ===== */
+  function tick(){
+    var now = new Date();
+    var dk = dateKey(now);
+    if (dk !== curDayKey) onNewDay(now);
+    $("bigClock").textContent = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+    $("bigSec").textContent = pad2(now.getSeconds());
+    renderNow(now);
+    var mins = now.getHours() * 60 + now.getMinutes();
+    if (mins !== lastMin){
+      lastMin = mins;
+      renderTimelineNow(now);
+      renderSchoolCard(now);
+    }
+    updateTimers(now);
+  }
+
+  /* ===== 테마 (야간 모드) ===== */
+  function applyTheme(night){
+    document.body.className = night ? "night" : "";
+    $("nightBtn").textContent = night ? "☀️ 낮 모드" : "🌙 야간 모드";
+    var metas = document.getElementsByTagName("meta");
+    for (var i = 0; i < metas.length; i++){
+      if (metas[i].getAttribute("name") === "theme-color") metas[i].setAttribute("content", night ? "#0F141A" : "#FFF8EC");
+    }
+    lsSet(THEME_KEY, night ? "night" : "day");
+  }
+
+  /* ===== 탭 전환 ===== */
+  function showView(name){
+    var views = ["today", "week", "quest"];
+    for (var i = 0; i < views.length; i++){
+      $("view-" + views[i]).className = "view" + (views[i] === name ? "" : " hidden");
+    }
+    var btns = $("mainTabs").getElementsByTagName("button");
+    for (var j = 0; j < btns.length; j++){
+      btns[j].className = "tab" + (btns[j].getAttribute("data-view") === name ? " on" : "");
+    }
+    if (name === "quest"){
+      renderQuestHUD();
+      renderWrong();
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ============================================================
+     퀘스트 월드 (ES5 경량 퀴즈) — 기존 seono-quest 데이터 일부 사용
+     저장 키는 모두 seono_dash_ 접두사 (기존 sq_* 와 충돌 없음)
+     ============================================================ */
+  var Q = {
+    mode: null, dan: 0, grade: 0, idx: 0, total: 10, combo: 0,
+    cur: null, answered: false,
+    xp: 0, stars: 0, solved: 0, correct: 0, dailyDate: "", dailyCount: 0,
+    wrong: []
+  };
+  var QMODES = [
+    { id: "math", label: "➕ 덧셈·뺄셈" },
+    { id: "gugu", label: "✖️ 구구단" },
+    { id: "eng", label: "🔤 영어·파닉스" },
+    { id: "hanja", label: "漢 한자 7·8급" },
+    { id: "mix", label: "🎲 오늘의 믹스" }
+  ];
+
+  function loadQuest(){
+    Q.xp = num(lsGet("seono_dash_qxp"), 0);
+    Q.stars = num(lsGet("seono_dash_qstars"), 0);
+    Q.solved = num(lsGet("seono_dash_qsolved"), 0);
+    Q.correct = num(lsGet("seono_dash_qcorrect"), 0);
+    Q.dailyDate = lsGet("seono_dash_qdate") || dateKey(new Date());
+    Q.dailyCount = num(lsGet("seono_dash_qdaily"), 0);
+    try {
+      var w = JSON.parse(lsGet("seono_dash_qwrong") || "[]");
+      if (w && w.length !== undefined) Q.wrong = w;
+    } catch(e){ Q.wrong = []; }
+    if (Q.dailyDate !== dateKey(new Date())){
+      Q.dailyDate = dateKey(new Date());
+      Q.dailyCount = 0;
+      lsSet("seono_dash_qdate", Q.dailyDate);
+      lsSet("seono_dash_qdaily", "0");
+    }
+  }
+  function saveQuest(){
+    lsSet("seono_dash_qxp", Q.xp);
+    lsSet("seono_dash_qstars", Q.stars);
+    lsSet("seono_dash_qsolved", Q.solved);
+    lsSet("seono_dash_qcorrect", Q.correct);
+    lsSet("seono_dash_qdate", Q.dailyDate);
+    lsSet("seono_dash_qdaily", Q.dailyCount);
+    lsSet("seono_dash_qwrong", JSON.stringify(Q.wrong.slice(0, 20)));
+  }
+  function renderQuestHUD(){
+    var lv = Math.floor(Q.xp / 100) + 1;
+    var cur = Q.xp % 100;
+    $("qLv").textContent = lv;
+    $("qXp").textContent = Q.xp;
+    $("qStars").textContent = Q.stars;
+    $("qDaily").textContent = "오늘 " + Q.dailyCount + "문제";
+    $("qXpFill").style.width = cur + "%";
+    $("qXpBarText").textContent = cur + " / 100 XP";
+  }
+  function renderWrong(){
+    var el = $("qWrong");
+    el.innerHTML = "";
+    if (Q.wrong.length === 0){
+      var e0 = document.createElement("div");
+      e0.className = "qempty";
+      e0.textContent = "아직 틀린 문제가 없어! 화이팅!";
+      el.appendChild(e0);
+      return;
+    }
+    for (var i = 0; i < Q.wrong.length && i < 10; i++){
+      var d = document.createElement("div");
+      d.className = "wrow";
+      d.textContent = Q.wrong[i].q + "  →  정답: " + Q.wrong[i].a;
+      el.appendChild(d);
+    }
+  }
+  function buildModeButtons(){
+    var box = $("qModes");
+    box.innerHTML = "";
+    for (var i = 0; i < QMODES.length; i++){
+      (function(m){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "qmode";
+        b.setAttribute("data-mode", m.id);
+        b.textContent = m.label;
+        b.onclick = function(){ startQuest(m.id); };
+        box.appendChild(b);
+      })(QMODES[i]);
+    }
+  }
+  function renderPicker(){
+    var el = $("qPicker");
+    el.innerHTML = "";
+    if (Q.mode === "gugu"){
+      var dans = [0, 2, 3, 4, 5, 6, 7, 8, 9];
+      for (var i = 0; i < dans.length; i++){
+        (function(dn){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (Q.dan === dn ? " on" : "");
+          b.textContent = (dn === 0) ? "전체" : (dn + "단");
+          b.onclick = function(){
+            Q.dan = dn;
+            renderPicker();
+            if (Q.mode === "gugu" && Q.idx >= 1 && Q.idx <= Q.total) nextQuestion(true);
+          };
+          el.appendChild(b);
+        })(dans[i]);
+      }
+    } else if (Q.mode === "hanja"){
+      var grades = [
+        { g: 0, t: "7·8급 전체" },
+        { g: 8, t: "8급 (50자)" },
+        { g: 7, t: "7급 (100자)" }
+      ];
+      for (var j = 0; j < grades.length; j++){
+        (function(gr){
+          var b2 = document.createElement("button");
+          b2.type = "button";
+          b2.className = "chip" + (Q.grade === gr.g ? " on" : "");
+          b2.textContent = gr.t;
+          b2.onclick = function(){
+            Q.grade = gr.g;
+            renderPicker();
+            if (Q.mode === "hanja" && Q.idx >= 1 && Q.idx <= Q.total) nextQuestion(true);
+          };
+          el.appendChild(b2);
+        })(grades[j]);
+      }
+    }
+  }
+  function startQuest(mode){
+    Q.mode = mode;
+    Q.idx = 0;
+    Q.combo = 0;
+    Q.answered = false;
+    $("qIdle").className = "qidle hidden";
+    $("qStage").className = "";
+    var btns = $("qModes").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].className = "qmode" + (btns[i].getAttribute("data-mode") === mode ? " on" : "");
+    }
+    renderPicker();
+    nextQuestion(false);
+  }
+  function nextQuestion(resetCurrent){
+    if (!resetCurrent) Q.idx++;
+    if (Q.idx > Q.total){
+      Q.stars += 5;
+      Q.xp += 20;
+      saveQuest();
+      renderQuestHUD();
+      $("qLabel").textContent = "🎉 스테이지 클리어!";
+      $("qProgress").textContent = Q.total + " / " + Q.total;
+      $("qMain").textContent = "10문제 완주! ⭐ 별 +5, XP +20";
+      $("qChoices").innerHTML = "";
+      $("qFb").innerHTML = "";
+      $("qFb").className = "qfb ok";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn pri";
+      btn.textContent = "한 판 더! ▶";
+      btn.onclick = function(){ startQuest(Q.mode); };
+      $("qFb").appendChild(btn);
+      return;
+    }
+    Q.answered = false;
+    $("qProgress").textContent = Q.idx + " / " + Q.total;
+    $("qFb").className = "qfb";
+    $("qFb").innerHTML = "";
+    if (Q.mode === "math") Q.cur = makeMathQ();
+    else if (Q.mode === "gugu") Q.cur = makeGuguQ();
+    else if (Q.mode === "eng") Q.cur = makeEngQ();
+    else if (Q.mode === "hanja") Q.cur = makeHanjaQ();
+    else {
+      var r = Math.random();
+      Q.cur = r < 0.25 ? makeMathQ() : (r < 0.5 ? makeGuguQ() : (r < 0.75 ? makeEngQ() : makeHanjaQ()));
+    }
+    $("qLabel").textContent = Q.cur.label + (Q.cur.hint ? " · " + Q.cur.hint : "");
+    $("qMain").textContent = Q.cur.main;
+    var box = $("qChoices");
+    box.innerHTML = "";
+    for (var i = 0; i < Q.cur.choices.length; i++){
+      (function(idx){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice";
+        b.textContent = Q.cur.choices[idx];
+        b.onclick = function(){ pickAnswer(idx, b); };
+        box.appendChild(b);
+      })(i);
+    }
+  }
+  function pickAnswer(idx, btn){
+    if (Q.answered) return;
+    Q.answered = true;
+    var val = Q.cur.choices[idx];
+    var ok = (val === Q.cur.answer);
+    var btns = $("qChoices").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].disabled = true;
+      if (btns[i].textContent === Q.cur.answer) btns[i].className = "choice correct";
+    }
+    Q.solved++;
+    if (Q.dailyDate !== dateKey(new Date())){
+      Q.dailyDate = dateKey(new Date());
+      Q.dailyCount = 0;
+    }
+    Q.dailyCount++;
+    var fb = $("qFb");
+    fb.innerHTML = "";
+    var msg = document.createElement("span");
+    msg.className = "qmsg";
+    var next = document.createElement("button");
+    next.type = "button";
+    next.className = "btn pri";
+    next.textContent = "다음 문제 →";
+    next.onclick = function(){ nextQuestion(false); };
+    if (ok){
+      Q.combo++;
+      Q.correct++;
+      Q.xp += 10;
+      Q.stars += 1;
+      var bonus = "";
+      if (Q.dailyCount === 10){ Q.stars += 3; bonus = " (오늘 10문제 보너스 ⭐+3)"; }
+      msg.textContent = "정답! ⭐+1, XP+10" + bonus + (Q.combo >= 3 ? " · " + Q.combo + "연속!" : "");
+      fb.className = "qfb ok";
+    } else {
+      btn.className = "choice wrong";
+      Q.combo = 0;
+      Q.xp += 2;
+      Q.wrong.unshift({ q: Q.cur.main, a: Q.cur.answer });
+      if (Q.wrong.length > 20) Q.wrong.pop();
+      msg.textContent = "아깝다! 정답은 " + Q.cur.answer;
+      fb.className = "qfb no";
+    }
+    fb.appendChild(msg);
+    fb.appendChild(next);
+    saveQuest();
+    renderQuestHUD();
+    renderWrong();
+  }
+
+  /* ── 문제 만들기 ── */
+  function randInt(a, b){ return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function uniquePush(arr, v){
+    for (var i = 0; i < arr.length; i++) if (arr[i] === v) return false;
+    arr.push(v);
+    return true;
+  }
+  function buildChoices(ans, wrongs){
+    var out = [String(ans)];
+    for (var i = 0; i < wrongs.length; i++){
+      var w = String(wrongs[i]);
+      if (out.indexOf(w) === -1) out.push(w);
+      if (out.length >= 4) break;
+    }
+    return shuffle(out);
+  }
+  function makeMathQ(){
+    var isAdd = Math.random() < 0.55;
+    var a, b, ans, text;
+    if (isAdd){
+      a = randInt(11, 69); b = randInt(5, 39);
+      ans = a + b;
+      text = a + " + " + b + " = ?";
+    } else {
+      a = randInt(21, 89); b = randInt(6, a - 3);
+      ans = a - b;
+      text = a + " − " + b + " = ?";
+    }
+    var deltas = [-10, -2, -1, 1, 2, 10, 3, -3];
+    var wrongs = [];
+    var guard = 0;
+    while (wrongs.length < 3 && guard < 60){
+      guard++;
+      var d = deltas[randInt(0, deltas.length - 1)];
+      var cand = ans + d;
+      if (cand > 0 && cand !== ans) uniquePush(wrongs, cand);
+    }
+    var k = 1;
+    while (wrongs.length < 3){
+      var fx = ans + k * 7;
+      if (fx !== ans && fx > 0) uniquePush(wrongs, fx);
+      k++;
+      if (k > 30) break;
+    }
+    return { subject: "math", label: "덧셈·뺄셈 몬스터", main: text, hint: "", answer: String(ans), choices: buildChoices(ans, wrongs) };
+  }
+  function makeGuguQ(){
+    var a = Q.dan ? Q.dan : randInt(2, 9);
+    var b = randInt(1, 9);
+    var ans = a * b;
+    var wrongs = [];
+    var guard = 0;
+    while (wrongs.length < 3 && guard < 80){
+      guard++;
+      var cand = a * randInt(1, 9) + (randInt(0, 4) - 2);
+      if (cand > 0 && cand !== ans) uniquePush(wrongs, cand);
+    }
+    var k = 1;
+    while (wrongs.length < 3){
+      var fx = ans + k * a;
+      if (fx !== ans && fx > 0) uniquePush(wrongs, fx);
+      k++;
+      if (k > 30) break;
+    }
+    return { subject: "math", label: a + "단 보스 공격!", main: a + " × " + b + " = ?", hint: "", answer: String(ans), choices: buildChoices(ans, wrongs) };
+  }
+  function pickWrongTexts(pool, key, answer, n){
+    var out = [];
+    var guard = 0;
+    while (out.length < n && guard < 300){
+      guard++;
+      var v = pool[randInt(0, pool.length - 1)][key];
+      if (v !== answer) uniquePush(out, v);
+    }
+    var j = 0;
+    while (out.length < n && j < pool.length){
+      if (pool[j][key] !== answer) uniquePush(out, pool[j][key]);
+      j++;
+    }
+    return out;
+  }
+  function makeEngQ(){
+    var item = ENG_WORDS[randInt(0, ENG_WORDS.length - 1)];
+    var style = randInt(0, 2);
+    if (style === 0){
+      var w1 = pickWrongTexts(ENG_WORDS, "ko", item.ko, 3);
+      return { subject: "eng", label: "영어 단어 (" + item.cat + ") · 무슨 뜻일까?", main: item.en, hint: "", answer: item.ko, choices: shuffle([item.ko].concat(w1)) };
+    } else if (style === 1){
+      var w2 = pickWrongTexts(ENG_WORDS, "en", item.en, 3);
+      return { subject: "eng", label: "영어 단어 (" + item.cat + ") · 영어로 고르기", main: item.ko, hint: "", answer: item.en, choices: shuffle([item.en].concat(w2)) };
+    } else {
+      var vowels = ["a", "e", "i", "o", "u", "y"];
+      var others = [];
+      for (var i = 0; i < vowels.length; i++) if (vowels[i] !== item.ans) others.push(vowels[i]);
+      var pick = shuffle(others).slice(0, 3);
+      return { subject: "eng", label: "파닉스 빈칸 채우기 · 뜻: " + item.ko, main: item.ph, hint: "빈칸(_)에 들어갈 알파벳은?", answer: item.ans, choices: shuffle([item.ans].concat(pick)) };
+    }
+  }
+  function makeHanjaQ(){
+    var pool = [];
+    var i;
+    if (Q.grade){
+      for (i = 0; i < HANJA_LIST.length; i++) if (HANJA_LIST[i].g === Q.grade) pool.push(HANJA_LIST[i]);
+    } else {
+      pool = HANJA_LIST;
+    }
+    var item = pool[randInt(0, pool.length - 1)];
+    var style = randInt(0, 1);
+    if (style === 0){
+      var w1 = pickWrongTexts(HANJA_LIST, "r", item.r, 3);
+      return { subject: "hanja", label: item.g + "급 한자 · 무슨 글자일까?", main: item.ch, hint: "", answer: item.r, choices: shuffle([item.r].concat(w1)) };
+    }
+    var w2 = pickWrongTexts(HANJA_LIST, "ch", item.ch, 3);
+    return { subject: "hanja", label: item.g + "급 한자 · 알맞은 한자는?", main: item.r, hint: "", answer: item.ch, choices: shuffle([item.ch].concat(w2)) };
+  }
+
+  /* ===== 이벤트 연결 ===== */
+  function bindEvents(){
+    $("nightBtn").onclick = function(){
+      var isNight = (document.body.className === "night");
+      applyTheme(!isNight);
+    };
+    $("bannerClose").onclick = hideBanner;
+    $("mainTabs").onclick = function(ev){
+      var el = ev.target || ev.srcElement;
+      while (el && el !== this && !el.getAttribute("data-view")) el = el.parentNode;
+      if (el && el !== this) showView(el.getAttribute("data-view"));
+    };
+    $("missionsCard").onclick = function(ev){
+      var el = ev.target || ev.srcElement;
+      while (el && el !== this && !el.getAttribute("data-chk") && !el.getAttribute("data-m")) el = el.parentNode;
+      if (!el || el === this) return;
+      var chk = el.getAttribute("data-chk");
+      if (chk){ toggleCheck(chk); return; }
+      var id = el.getAttribute("data-m");
+      var act = el.getAttribute("data-act");
+      if (act === "toggle") toggleTimer(id);
+      else if (act === "minus") adjustTimer(id, -300);
+      else if (act === "plus") adjustTimer(id, 300);
+      else if (act === "reset") resetTimer(id);
+    };
+  }
+
+  /* ===== 시작 ===== */
+  function init(){
+    loadDashState();
+    loadQuest();
+    applyTheme(lsGet(THEME_KEY) === "night");
+    buildModeButtons();
+    renderQuestHUD();
+    renderWrong();
+    bindEvents();
+
+    var now = new Date();
+    curDayKey = dateKey(now);
+    buildTimeline(now);
+    renderSchoolCard(now);
+    renderWeek(now);
+    renderNow(now);
+    renderTimelineNow(now);
+    updateMissionUI();
+    updateMissionProgress();
+
+    tick();
+    window.setInterval(tick, 500);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
