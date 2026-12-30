@@ -1,6 +1,6 @@
 {
-  "name": "선오 겨울방학 대시보드",
-  "short_name": "선오 방학",
+  "name": "대장의 겨울방학",
+  "short_name": "대장 방학",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

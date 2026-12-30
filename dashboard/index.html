@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="선오 겨울방학">
+<meta name="apple-mobile-web-app-title" content="대장의 겨울방학">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
-<title>선오 겨울방학 대시보드</title>
+<title>대장의 겨울방학</title>
 <style>
   /* 넥서스 7 (Android 6.0.1 / 구형 Chrome·WebView) 호환용: CSS 변수·grid·gap·sticky 사용 안 함 */
   *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0)}
@@ -75,24 +75,48 @@
   body.night .tone-pink{background:#3A2029;color:#FF9BB3;border-color:#5C3240}
   body.night .tone-dol{background:#222C37;color:#AAB8C6;border-color:#33414F}
 
-  /* ── 히어로 (시계 + 지금 뭐 할 시간?) ── */
-  .clockline{font-size:0;overflow:hidden}
-  .clock{display:inline-block;font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1;
-    font-variant-numeric:tabular-nums}
-  .secwrap{display:inline-block;margin-left:6px;font-size:20px;font-weight:800;color:#77828F;vertical-align:bottom;padding-bottom:6px}
-  body.night .secwrap{color:#93A1B0}
-  .seclbl{font-size:12px;margin-left:2px}
-  .datetext{float:right;text-align:right;font-size:15px;font-weight:700;color:#77828F;padding-top:8px;line-height:1.4}
-  body.night .datetext{color:#93A1B0}
-  .nowbox{margin-top:10px;padding:12px 14px;border-radius:14px;border:2px solid #BFE3F5}
-  .nowlabel{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.9}
-  .nowtitle{font-size:28px;font-weight:900;line-height:1.25;margin:2px 0}
-  .nowsub{font-size:15px;font-weight:700}
-  .nownext{font-size:13.5px;font-weight:700;margin-top:6px;opacity:.85}
+  /* ── 지금 할 일 하나 ── */
+  .focus{text-align:center;padding:12px 14px 16px;border-width:3px}
+  .ftop{overflow:hidden;font-weight:800}
+  .fclock{float:left;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .fdate{float:right;font-size:16px;line-height:1.95}
+  .flabel{font-size:18px;font-weight:800}
+  .femoji{font-size:76px;line-height:1.15}
+  .ftitle{font-size:40px;font-weight:900;line-height:1.2;word-break:keep-all}
+  .ftime{font-size:24px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+  .ftime.big{font-size:64px;font-weight:900;line-height:1.1;letter-spacing:-1px}
   .bar{height:10px;background:rgba(0,0,0,0.08);border-radius:5px;margin-top:8px;overflow:hidden}
   .barfill{height:10px;background:#5AA9E6;width:0%}
-  .nowbox .barfill{background-color:currentColor}
   body.night .bar{background:#233240}
+  .fbar{height:18px;border-radius:9px;max-width:560px;margin:10px auto 0}
+  .fbar .barfill{height:18px;border-radius:9px;background-color:currentColor}
+  .fbtns{font-size:0;margin-top:14px}
+  .fbtn{display:inline-block;width:46%;max-width:270px;margin:0 1.5%;min-height:76px;font-family:inherit;font-size:26px;
+    font-weight:900;border-radius:20px;border:none;color:#FFFFFF;cursor:pointer;vertical-align:top}
+  .fbtn.go{background:#1F6FB2}
+  .fbtn.go.pause{background:#B5541F}
+  .fbtn.ok{background:#1B7A5C}
+  .fbtn.ok.undo{background:#55677A}
+  .fmore{margin-top:8px}
+  .flink{font-family:inherit;font-size:15px;font-weight:800;color:inherit;background:none;border:none;
+    padding:12px 14px;cursor:pointer;text-decoration:underline}
+  .fnext{font-size:19px;font-weight:800;margin-top:12px}
+
+  /* ── 미션 타일 ── */
+  .tiles{font-size:0;margin:0 -1%}
+  .tile{display:inline-block;width:23%;margin:0 1%;padding:10px 2px;font-family:inherit;border-radius:16px;
+    border:3px solid #EADFC8;background:#FFFDF8;color:#33404F;text-align:center;cursor:pointer;vertical-align:top}
+  body.night .tile{background:#141B24;border-color:#3A4757;color:#E6EDF5}
+  .tile.sel{border-color:#1F6FB2}
+  body.night .tile.sel{border-color:#5AA9E6}
+  .tile.done{background:#E2F7EF;border-color:#5BC49A;color:#1B7A5C}
+  body.night .tile.done{background:#16362C;border-color:#3E9E7C;color:#7AD3B4}
+  .te{display:block;font-size:40px;line-height:1.2}
+  .tn{display:block;font-size:17px;font-weight:900;white-space:nowrap}
+  .ts{display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap}
+  .dayBtn{display:block;width:100%;min-height:56px;font-family:inherit;font-size:18px;font-weight:800;border-radius:16px;
+    border:2px solid #EADFC8;background:#FFFFFF;color:#33404F;cursor:pointer}
+  body.night .dayBtn{background:#1B2430;border-color:#2A3542;color:#E6EDF5}
 
   /* ── 오늘 학교 카드 ── */
   .slotrow{border-radius:10px;padding:7px 10px;margin-bottom:5px;font-size:14.5px;border:2px solid transparent}
@@ -115,30 +139,6 @@
   /* ── 미션 & 타이머 ── */
   .mprog{font-size:14px;font-weight:800;color:#77828F;margin-left:8px}
   body.night .mprog{color:#93A1B0}
-  .mgrid{font-size:0}
-  .mission{display:inline-block;vertical-align:top;font-size:15px;width:100%;
-    border:2px solid #F0E4CE;border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#FFFDF8}
-  body.night .mission{background:#141B24;border-color:#2A3542}
-  .mission.done{background:#E2F7EF;border-color:#B9EAD8}
-  body.night .mission.done{background:#16362C;border-color:#245545}
-  @media (min-width:620px){
-    .mission{width:48.5%}
-    .mission.left{margin-right:3%}
-  }
-  .mrow{font-size:0}
-  .chk{display:inline-block;vertical-align:middle;width:42px;height:42px;border-radius:12px;border:3px solid #C9D4DF;
-    background:#FFFFFF;color:transparent;font-size:24px;line-height:34px;text-align:center;font-weight:900;
-    padding:0;cursor:pointer;font-family:inherit}
-  .chk.on{background:#5BC49A;border-color:#5BC49A;color:#FFFFFF}
-  body.night .chk{background:#1B2430;border-color:#3A4757}
-  body.night .chk.on{background:#3E9E7C;border-color:#3E9E7C}
-  .mname{display:inline-block;vertical-align:middle;font-size:18px;font-weight:900;margin-left:8px}
-  .mdur{display:inline-block;vertical-align:middle;font-size:13px;font-weight:800;color:#77828F;margin-left:6px}
-  body.night .mdur{color:#93A1B0}
-  .mtime{font-size:38px;font-weight:900;letter-spacing:-1px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
-  .mission.running .mtime{color:#E0642E}
-  body.night .mission.running .mtime{color:#FF9B6A}
-  .mbtns{font-size:0}
   .btn{display:inline-block;vertical-align:middle;font-family:inherit;font-size:15px;font-weight:800;
     padding:10px 10px;margin:0 4px 4px 0;border-radius:10px;border:2px solid #D5DEE8;background:#FFFFFF;
     color:#33404F;cursor:pointer;min-width:62px}
@@ -258,7 +258,7 @@
   <div class="topbar">
     <button type="button" id="nightBtn" class="night-btn">🌙 야간 모드</button>
     <button type="button" id="fsBtn" class="night-btn fs-btn">⛶ 전체화면</button>
-    <div class="brand">⛄ 선오 겨울방학 대시보드</div>
+    <div class="brand">⛄ 대장의 겨울방학</div>
   </div>
 
   <div class="tabs" id="mainTabs">
@@ -267,98 +267,59 @@
     <button type="button" class="tab" data-view="quest">⚔️ 퀘스트 월드</button>
   </div>
 
-  <div class="linkrow">
-    <a class="extlink" href="https://idssangko-maker.github.io/seono-quest/" target="_blank">🚀 선오의 퀘스트 월드 (원본) 열기</a>
-  </div>
-
   <!-- ═══════════ 오늘 ═══════════ -->
   <div id="view-today" class="view">
-    <div class="card hero">
-      <div class="clockline">
-        <span class="clock" id="bigClock">--:--</span>
-        <span class="secwrap"><span id="bigSec">00</span><span class="seclbl">초</span></span>
-        <span class="datetext" id="bigDate"></span>
+    <div class="card focus tone-sky" id="focusCard">
+      <div class="ftop">
+        <span class="fclock" id="bigClock">--:--</span>
+        <span class="fdate" id="bigDate"></span>
       </div>
-      <div class="nowbox tone-sky" id="nowBox">
-        <div class="nowlabel">⏰ 지금 뭐 할 시간?</div>
-        <div class="nowtitle" id="nowTitle">불러오는 중...</div>
-        <div class="nowsub" id="nowSub"></div>
-        <div class="bar"><div class="barfill" id="nowFill"></div></div>
-        <div class="nownext" id="nowNext"></div>
+      <div class="flabel" id="fLabel">⏰ 지금은</div>
+      <div class="femoji" id="fEmoji"></div>
+      <div class="ftitle" id="fTitle">불러오는 중...</div>
+      <div class="ftime" id="fTime"></div>
+      <div class="bar fbar"><div class="barfill" id="fFill"></div></div>
+      <div class="fbtns hidden" id="fBtns">
+        <button type="button" class="fbtn go" id="fGo" data-act="toggle">▶ 시작</button>
+        <button type="button" class="fbtn ok" id="fDone" data-act="done">✓ 다 했어!</button>
       </div>
-    </div>
-
-    <div class="card" id="todaySchool"></div>
-
-    <div class="card" id="missionsCard">
-      <div class="cardtitle">✅ 오늘 미션 <span class="mprog" id="missionProgress">오늘 0 / 4개 완료</span></div>
-      <div class="mgrid">
-        <div class="mission left" id="ms-milk">
-          <div class="mrow">
-            <button type="button" class="chk" id="chk-milk" data-chk="milk" aria-label="밀크티 완료">✓</button>
-            <span class="mname">🍵 밀크티</span><span class="mdur">40분</span>
-          </div>
-          <div class="mtime" id="tm-milk">40:00</div>
-          <div class="mbtns">
-            <button type="button" class="btn pri" id="tg-milk" data-m="milk" data-act="toggle">▶ 시작</button>
-            <button type="button" class="btn" data-m="milk" data-act="minus">−5분</button>
-            <button type="button" class="btn" data-m="milk" data-act="plus">+5분</button>
-            <button type="button" class="btn" data-m="milk" data-act="reset">↺ 초기화</button>
-          </div>
-        </div>
-        <div class="mission" id="ms-math">
-          <div class="mrow">
-            <button type="button" class="chk" id="chk-math" data-chk="math" aria-label="수학 문제집 완료">✓</button>
-            <span class="mname">✏️ 수학 문제집</span><span class="mdur">20분</span>
-          </div>
-          <div class="mtime" id="tm-math">20:00</div>
-          <div class="mbtns">
-            <button type="button" class="btn pri" id="tg-math" data-m="math" data-act="toggle">▶ 시작</button>
-            <button type="button" class="btn" data-m="math" data-act="minus">−5분</button>
-            <button type="button" class="btn" data-m="math" data-act="plus">+5분</button>
-            <button type="button" class="btn" data-m="math" data-act="reset">↺ 초기화</button>
-          </div>
-        </div>
-        <div class="mission left" id="ms-free">
-          <div class="mrow">
-            <button type="button" class="chk" id="chk-free" data-chk="free" aria-label="자유시간 완료">✓</button>
-            <span class="mname">🎮 자유시간</span><span class="mdur">60분</span>
-          </div>
-          <div class="mtime" id="tm-free">60:00</div>
-          <div class="mbtns">
-            <button type="button" class="btn pri" id="tg-free" data-m="free" data-act="toggle">▶ 시작</button>
-            <button type="button" class="btn" data-m="free" data-act="minus">−5분</button>
-            <button type="button" class="btn" data-m="free" data-act="plus">+5분</button>
-            <button type="button" class="btn" data-m="free" data-act="reset">↺ 초기화</button>
-          </div>
-        </div>
-        <div class="mission" id="ms-read">
-          <div class="mrow">
-            <button type="button" class="chk" id="chk-read" data-chk="read" aria-label="자기 전 독서 완료">✓</button>
-            <span class="mname">📖 자기 전 독서</span><span class="mdur">30분</span>
-          </div>
-          <div class="mtime" id="tm-read">30:00</div>
-          <div class="mbtns">
-            <button type="button" class="btn pri" id="tg-read" data-m="read" data-act="toggle">▶ 시작</button>
-            <button type="button" class="btn" data-m="read" data-act="minus">−5분</button>
-            <button type="button" class="btn" data-m="read" data-act="plus">+5분</button>
-            <button type="button" class="btn" data-m="read" data-act="reset">↺ 초기화</button>
-          </div>
+      <div class="fmore hidden" id="fMore">
+        <button type="button" class="flink" id="fAdjBtn" data-act="adj">⏱ 시간 바꾸기</button>
+        <button type="button" class="flink hidden" id="fBack" data-act="back">← 지금 할 일로</button>
+        <div class="hidden" id="fAdj">
+          <button type="button" class="btn" data-act="minus">−5분</button>
+          <button type="button" class="btn" data-act="plus">+5분</button>
+          <button type="button" class="btn" data-act="reset">↺ 처음으로</button>
         </div>
       </div>
+      <div class="fnext" id="fNext"></div>
     </div>
 
     <div class="card">
-      <div class="cardtitle">🕐 오늘 하루 일과</div>
-      <div id="timeline"></div>
+      <div class="cardtitle">⭐ 오늘 미션 <span class="mprog" id="missionProgress"></span></div>
+      <div class="tiles" id="tiles">
+        <button type="button" class="tile" id="tile-milk" data-pick="milk"><span class="te">🍵</span><span class="tn">밀크티</span><span class="ts" id="ts-milk"></span></button>
+        <button type="button" class="tile" id="tile-math" data-pick="math"><span class="te">✏️</span><span class="tn">수학</span><span class="ts" id="ts-math"></span></button>
+        <button type="button" class="tile" id="tile-free" data-pick="free"><span class="te">🎮</span><span class="tn">자유시간</span><span class="ts" id="ts-free"></span></button>
+        <button type="button" class="tile" id="tile-read" data-pick="read"><span class="te">📖</span><span class="tn">책 읽기</span><span class="ts" id="ts-read"></span></button>
+      </div>
+    </div>
+
+    <button type="button" class="dayBtn" id="dayBtn">🕐 오늘 하루 전부 보기 ▼</button>
+    <div id="dayBox" class="hidden">
+      <div class="card" id="todaySchool"></div>
+      <div class="card">
+        <div class="cardtitle">🕐 오늘 하루 일과</div>
+        <div id="timeline"></div>
+      </div>
     </div>
   </div>
 
   <!-- ═══════════ 주간 시간표 ═══════════ -->
   <div id="view-week" class="view hidden">
     <div class="card">
-      <div class="cardtitle">📅 겨울방학 주간 시간표 (늘봄4실 기준)</div>
-      <div class="subline">2027-01-04(월) 시작 · 입실 08:45 · 월·수·금 16:00 하교 / 화·목 15:25 하교(수영)</div>
+      <div class="cardtitle">📅 겨울방학 주간 시간표</div>
+      <div class="subline">2027-01-04(월) 시작 · 화·목은 수영 있는 날</div>
       <div class="callout tone-lav" id="weekTeuk"></div>
       <div class="week" id="weekGrid"></div>
       <div class="legend">
@@ -372,10 +333,9 @@
     <div class="card">
       <div class="cardtitle">📌 알아두기</div>
       <ul class="notes">
-        <li><b>13:00~14:30 특색 방과후</b> — 1/4~1/15 <b>드론 및 코딩</b>: 6-2 교실(4층)에 모여서 강당으로 이동, <b>엘리베이터 사용 금지</b>(계단 이용) / 1/18~1/22 <b>AI로 나만의 자료 만들기</b>: 5-2 교실(5층)</li>
+        <li><b>13:00~14:30 특색 방과후</b> — 1/4~1/15 <b>드론 및 코딩</b>(엘리베이터 말고 계단!) / 1/18~1/22 <b>AI로 나만의 자료 만들기</b></li>
         <li><b>금요일 09:00 영재바둑 1부</b>는 무상 놀이음악과 같은 시간이라, 놀이음악 대신 영재바둑이 들어가 있어.</li>
         <li><b>수요일 메이커코딩</b>은 11:10~12:10반 기준! (10:00~11:00반이면 창의미술과 겹쳐)</li>
-        <li>화·목 하교는 <b>15:25(수영)</b>로 넣었어. 종이 관리카드의 15:20과 다르면 알려 줘!</li>
         <li>안내문 연도가 2026년으로 적혀 있던 건 2027년 1월 오타로 보고 있어.</li>
       </ul>
     </div>
@@ -383,6 +343,9 @@
 
   <!-- ═══════════ 퀘스트 월드 ═══════════ -->
   <div id="view-quest" class="view hidden">
+    <div class="linkrow">
+      <a class="extlink" href="https://idssangko-maker.github.io/seono-quest/" target="_blank">🚀 퀘스트 월드 (원본) 열기</a>
+    </div>
     <div class="card">
       <div class="qtop">
         <span class="qstat">⭐ 별 <b id="qStars">0</b></span>
@@ -407,7 +370,7 @@
       <div id="qWrong"></div>
     </div>
     <div class="card">
-      <div class="noteText">이 퀘스트 월드는 넥서스 7(안드로이드 6)에서도 돌아가는 가벼운 버전이야. 별·XP는 이 태블릿에만 저장돼.<br>아이폰에서 쓰는 원래 <b>선오의 퀘스트 월드</b>(아바타 상점·쿠폰·통계 포함)는 위의 🚀 버튼으로 열 수 있어!</div>
+      <div class="noteText">이 퀘스트 월드는 넥서스 7(안드로이드 6)에서도 돌아가는 가벼운 버전이야. 별·XP는 이 태블릿에만 저장돼.<br>아이폰에서 쓰는 원래 <b>퀘스트 월드</b>(아바타 상점·쿠폰·통계 포함)는 위의 🚀 버튼으로 열 수 있어!</div>
     </div>
   </div>
 
@@ -605,15 +568,15 @@
   function getTeuk(d){
     var n = dnum(d);
     if (n >= 20270104 && n <= 20270115){
-      return { name: "드론 및 코딩", short: "6-2 교실 · 강당", place: "6-2 교실(4층)에 모여서 강당으로 이동 · 엘리베이터 사용 금지(계단 이용)" };
+      return { name: "드론 및 코딩", short: "", place: "엘리베이터 말고 계단으로 가기!" };
     }
     if (n >= 20270118 && n <= 20270122){
-      return { name: "AI로 나만의 자료 만들기", short: "5-2 교실(5층)", place: "5-2 교실(5층) · 올바른 AI 활용과 기기 소중히 다루기" };
+      return { name: "AI로 나만의 자료 만들기", short: "", place: "올바른 AI 활용과 기기 소중히 다루기" };
     }
     return null;
   }
 
-  /* 학기 중(겨울방학) 평일 시간표 — 늘봄4실 기준 (s,e 는 0시부터 분) */
+  /* 학기 중(겨울방학) 평일 시간표 (s,e 는 0시부터 분) */
   var BASE_SLOTS = {
     1: [
       { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
@@ -621,8 +584,7 @@
       { s: 590, e: 635, t: "놀이한자", tone: "mint", tag: "무상" },
       { s: 635, e: 720, t: "돌봄", tone: "dol" },
       { s: 720, e: 780, t: "점심", tone: "yellow" },
-      { s: 780, e: 870, t: "__TEUK__" },
-      { s: 870, e: 960, t: "돌봄", tone: "dol" }
+      { s: 780, e: 870, t: "__TEUK__" }
     ],
     2: [
       { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
@@ -630,8 +592,7 @@
       { s: 590, e: 635, t: "놀이체육", tone: "mint", tag: "무상" },
       { s: 635, e: 720, t: "돌봄", tone: "dol" },
       { s: 720, e: 780, t: "점심", tone: "yellow" },
-      { s: 780, e: 870, t: "__TEUK__" },
-      { s: 870, e: 925, t: "돌봄", tone: "dol" }
+      { s: 780, e: 870, t: "__TEUK__" }
     ],
     3: [
       { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
@@ -640,8 +601,7 @@
       { s: 635, e: 670, t: "돌봄 (이동 시간)", tone: "dol" },
       { s: 670, e: 730, t: "메이커코딩 1부", tone: "peach", tag: "유상" },
       { s: 730, e: 780, t: "점심", tone: "yellow" },
-      { s: 780, e: 870, t: "__TEUK__" },
-      { s: 870, e: 960, t: "돌봄", tone: "dol" }
+      { s: 780, e: 870, t: "__TEUK__" }
     ],
     4: [
       { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
@@ -649,8 +609,7 @@
       { s: 590, e: 635, t: "놀이무용", tone: "mint", tag: "무상" },
       { s: 635, e: 720, t: "돌봄", tone: "dol" },
       { s: 720, e: 780, t: "점심", tone: "yellow" },
-      { s: 780, e: 870, t: "__TEUK__" },
-      { s: 870, e: 925, t: "돌봄", tone: "dol" }
+      { s: 780, e: 870, t: "__TEUK__" }
     ],
     5: [
       { s: 525, e: 540, t: "입실 · 아침맞이", tone: "dol" },
@@ -659,8 +618,7 @@
       { s: 635, e: 660, t: "돌봄 (이동 시간)", tone: "dol" },
       { s: 660, e: 710, t: "생명과학 3부", tone: "peach", tag: "유상" },
       { s: 720, e: 780, t: "점심", tone: "yellow" },
-      { s: 780, e: 870, t: "__TEUK__" },
-      { s: 870, e: 960, t: "돌봄", tone: "dol" }
+      { s: 780, e: 870, t: "__TEUK__" }
     ]
   };
 
@@ -689,19 +647,19 @@
     var b = [];
     b.push({ s: 450, e: 525, title: school ? "기상 · 아침밥 · 등교" : "기상 · 아침밥", emoji: "🌅", tone: "yellow", kind: "day", sub: school ? "08:45까지 입실!" : "" });
     if (school){
-      b.push({ s: 525, e: 960, title: "늘봄 · 방과후 학교", emoji: "🏫", tone: "sky", kind: "school", sub: (dow === 2 || dow === 4) ? "오늘은 15:25 하교 · 수영" : "16:00 하교" });
+      b.push({ s: 525, e: 960, title: "늘봄 · 방과후 학교", emoji: "🏫", tone: "sky", kind: "school", sub: (dow === 2 || dow === 4) ? "오늘은 수영 있는 날!" : "" });
     } else if (n === 20261230){
       b.push({ s: 525, e: 960, title: "방학식 (12:50 1교시)", emoji: "🏫", tone: "sky", kind: "day", sub: "오늘은 겨울방학식!" });
     } else {
       b.push({ s: 525, e: 960, title: "방학 자유시간", emoji: "🏠", tone: "mint", kind: "day", sub: "학교 없는 날" });
     }
-    b.push({ s: 960, e: 1020, title: "귀가 · 간식 · 휴식", emoji: "🏠", tone: "mint", kind: "day" });
-    b.push({ s: 1020, e: 1060, title: "밀크티 40분", emoji: "🍵", tone: "peach", kind: "mission", mid: "milk", sub: "아래 미션 타이머로 시작!" });
-    b.push({ s: 1060, e: 1080, title: "수학 문제집 20분", emoji: "✏️", tone: "lav", kind: "mission", mid: "math", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 960, e: 1020, title: "간식 · 휴식", emoji: "🏠", tone: "mint", kind: "day" });
+    b.push({ s: 1020, e: 1060, title: "밀크티 40분", emoji: "🍵", tone: "peach", kind: "mission", mid: "milk", sub: "위에서 그림을 누르고 ▶ 시작!" });
+    b.push({ s: 1060, e: 1080, title: "수학 문제집 20분", emoji: "✏️", tone: "lav", kind: "mission", mid: "math", sub: "위에서 그림을 누르고 ▶ 시작!" });
     b.push({ s: 1080, e: 1140, title: "저녁밥", emoji: "🍚", tone: "yellow", kind: "day" });
-    b.push({ s: 1140, e: 1200, title: "자유시간 1시간", emoji: "🎮", tone: "mint", kind: "mission", mid: "free", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 1140, e: 1200, title: "자유시간 1시간", emoji: "🎮", tone: "mint", kind: "mission", mid: "free", sub: "위에서 그림을 누르고 ▶ 시작!" });
     b.push({ s: 1200, e: 1260, title: "씻기 · 양치 · 휴식", emoji: "🛁", tone: "pink", kind: "day" });
-    b.push({ s: 1260, e: 1290, title: "자기 전 독서 30분", emoji: "📖", tone: "lav", kind: "mission", mid: "read", sub: "아래 미션 타이머로 시작!" });
+    b.push({ s: 1260, e: 1290, title: "자기 전 독서 30분", emoji: "📖", tone: "lav", kind: "mission", mid: "read", sub: "위에서 그림을 누르고 ▶ 시작!" });
     b.push({ s: 1290, e: 450, title: "꿈나라 (잠)", emoji: "🌙", tone: "sky", kind: "sleep", sub: "아침 07:30까지 푹 자자" });
     return b;
   }
@@ -733,7 +691,7 @@
     if (eSec > 86400 && cSec < sSec) cSec += 86400;
     var rem = eSec - cSec;
     var total = eSec - sSec;
-    var out = { blockIndex: bi, tone: blk.tone, emoji: blk.emoji, title: blk.title, sub: blk.sub || "", rem: rem, total: total };
+    var out = { blockIndex: bi, tone: blk.tone, emoji: blk.emoji, title: blk.title, sub: blk.sub || "", mid: blk.mid || "", rem: rem, total: total };
 
     var nextT = null, nextS = 0, nextEmoji = "📚";
     if (blk.kind === "school" && isSchoolDay(now)){
@@ -753,6 +711,7 @@
         for (k = 0; k < slots.length; k++){
           if (slots[k].s > found.s){ nextT = slots[k].t; nextS = slots[k].s; break; }
         }
+        if (nextT === null){ nextT = "돌봄"; nextS = found.e; nextEmoji = "🏫"; }
       } else {
         out.title = "쉬는 시간";
         out.tone = "dol";
@@ -766,6 +725,7 @@
             break;
           }
         }
+        if (nextT === null) out.title = "돌봄";
         if (out.rem < 0) out.rem = 0;
       }
     }
@@ -780,17 +740,63 @@
   }
 
   function renderNow(now){
-    var info = getNowInfo(now);
-    curInfo = info;
-    $("bigDate").innerHTML = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + DOW[now.getDay()] + "요일";
-    $("nowBox").className = "nowbox tone-" + info.tone;
-    $("nowTitle").textContent = info.emoji + " " + info.title;
-    $("nowSub").textContent = "남은 시간 " + fmtDur(info.rem) + (info.sub ? " · " + info.sub : "");
-    var pct = info.total > 0 ? Math.round((1 - info.rem / info.total) * 100) : 0;
+    var before = curInfo ? curInfo.blockIndex : -1;
+    curInfo = getNowInfo(now);
+    if (before !== -1 && before !== curInfo.blockIndex){ pickedId = null; adjOpen = false; }  /* 시간이 바뀌면 새 할 일로 */
+    $("bigDate").textContent = (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + DOW[now.getDay()] + "요일";
+    renderFocus();
+  }
+  function setText(id, t){ if ($(id).textContent !== t) $(id).textContent = t; }
+  function setClass(id, c){ if ($(id).className !== c) $(id).className = c; }
+  /* 화면에 보여줄 미션: 아이가 고른 것 → 돌아가는 타이머 → 지금 시간의 미션 */
+  function focusId(){
+    return pickedId || activeId || (curInfo && curInfo.mid) || "";
+  }
+  function renderFocus(){
+    var info = curInfo;
+    if (!info) return;
+    var id = focusId();
+    var pct;
+    if (id){
+      var m = findMission(id), t = timers[id];
+      var done = !!checks.done[id], running = (activeId === id);
+      setClass("focusCard", "card focus tone-" + (done ? "mint" : m.tone));
+      setText("fLabel", done ? "참 잘했어! 🎉" : (running ? "하는 중! 힘내!" : (id === info.mid ? "⏰ 지금 할 일" : "⭐ 이 미션 할까?")));
+      setText("fEmoji", m.emoji);
+      setText("fTitle", m.name);
+      setClass("fTime", done ? "ftime" : "ftime big");
+      setText("fTime", done ? "다 했어!" : fmtMS(t.left));
+      pct = done ? 100 : Math.round((1 - t.left / Math.max(t.total, t.left)) * 100);
+      setClass("fBtns", "fbtns");
+      setClass("fGo", "fbtn go" + (running ? " pause" : "") + (done ? " hidden" : ""));
+      setText("fGo", running ? "Ⅱ 잠깐 멈춤" : (t.left !== t.total ? "▶ 계속" : "▶ 시작"));
+      setClass("fDone", "fbtn ok" + (done ? " undo" : ""));
+      setText("fDone", done ? "↩ 아직 안 했어" : "✓ 다 했어!");
+      setClass("fMore", "fmore");
+      setClass("fAdjBtn", "flink" + (done ? " hidden" : ""));
+      setClass("fAdj", (adjOpen && !done) ? "" : "hidden");
+      setClass("fBack", "flink" + ((pickedId && pickedId !== info.mid) ? "" : " hidden"));
+    } else {
+      setClass("focusCard", "card focus tone-" + info.tone);
+      setText("fLabel", "⏰ 지금은");
+      setText("fEmoji", info.emoji);
+      setText("fTitle", info.title);
+      setClass("fTime", "ftime");
+      setText("fTime", fmtLeft(info.rem) + " 남았어");
+      pct = info.total > 0 ? Math.round((1 - info.rem / info.total) * 100) : 0;
+      setClass("fBtns", "fbtns hidden");
+      setClass("fMore", "fmore hidden");
+    }
     if (pct < 0) pct = 0;
     if (pct > 100) pct = 100;
-    $("nowFill").style.width = pct + "%";
-    $("nowNext").textContent = "다음: " + info.nextEmoji + " " + info.nextTitle + " (" + fmtHM(info.nextStart) + ")";
+    $("fFill").style.width = pct + "%";
+    setText("fNext", "다음 👉 " + info.nextEmoji + " " + info.nextTitle + " (" + fmtHM(info.nextStart) + ")");
+  }
+  /* 아이가 읽기 쉽게 초는 빼고 분 단위로 */
+  function fmtLeft(sec){
+    var mm = Math.ceil(sec / 60), h = Math.floor(mm / 60);
+    if (h > 0) return h + "시간" + (mm % 60 ? " " + (mm % 60) + "분" : "");
+    return mm + "분";
   }
 
   /* ===== 타임라인 그리기 ===== */
@@ -801,7 +807,7 @@
       var b = blocks[i];
       html += '<div class="tlwrap" id="tlw-' + i + '">'
             +   '<div class="tlrow">'
-            +     '<div class="tltime">' + fmtHM(b.s) + '<br>~' + fmtHM(b.e) + '</div>'
+            +     '<div class="tltime">' + fmtHM(b.s) + (b.s === 525 ? '' : '<br>~' + fmtHM(b.e)) + '</div>'
             +     '<div class="tlbody"><span class="tlemoji">' + b.emoji + '</span> <span class="tltitle">' + esc(b.title) + '</span>'
             +       '<span class="tlnow hidden" id="tln-' + i + '">지금!</span>'
             +       (b.sub ? '<span class="tlnote">' + esc(b.sub) + '</span>' : '')
@@ -845,7 +851,7 @@
       if (sl.tone === "mint" || sl.tone === "peach" || sl.isTeuk) parts.push(sl.t);
     }
     var dow = d.getDay();
-    parts.push((dow === 2 || dow === 4) ? "15:25 하교(수영)" : "16:00 하교");
+    if (dow === 2 || dow === 4) parts.push("수영");
     return DOW[dow] + "요일: " + parts.join(" · ");
   }
   function renderSchoolCard(now){
@@ -855,7 +861,7 @@
       var slots = getDaySlots(now);
       var mins = now.getHours() * 60 + now.getMinutes();
       var html = '<div class="cardtitle">🏫 오늘의 학교 시간표 · ' + DOW[dow] + '요일</div>';
-      html += '<div class="subline">늘봄4실 · 입실 08:45 · 하교 ' + ((dow === 2 || dow === 4) ? "15:25 (수영)" : "16:00") + '</div>';
+      html += '<div class="subline">' + ((dow === 2 || dow === 4) ? "오늘은 수영 있는 날!" : "") + '</div>';
       for (var i = 0; i < slots.length; i++){
         var sl = slots[i];
         var cur = (mins >= sl.s && mins < sl.e);
@@ -896,7 +902,7 @@
       html2 += '<div class="nextschool">겨울방학 시간표 기간이 지났어 — 개학일을 확인해 줘!</div>';
     }
     if (dnum(now) >= 20270104 && dnum(now) <= 20270228){
-      html2 += '<div class="nextschool">📌 기억해 줘: 13:00~14:30 특색 방과후는 1/4~1/15 드론 및 코딩(6-2 교실(4층) · 강당 · 엘리베이터 금지) / 1/18~1/22 AI로 나만의 자료 만들기(5-2 교실(5층))이야. 화·목은 15:25 하교 · 수영!</div>';
+      html2 += '<div class="nextschool">📌 기억해 줘: 13:00~14:30 특색 방과후는 1/4~1/15 드론 및 코딩 / 1/18~1/22 AI로 나만의 자료 만들기야. 화·목은 수영!</div>';
     }
     el.innerHTML = html2;
   }
@@ -912,7 +918,7 @@
       var swim = (dw === 2 || dw === 4);
       html += '<div class="daycol' + (isToday ? ' today' : '') + (dw === 5 ? ' last' : '') + '">';
       html += '<div class="daycard"><div class="dayhead"><span>' + DOW[dw] + '</span>'
-            + '<span class="out' + (swim ? ' swim' : '') + '">' + (swim ? '15:25 퇴실 · 수영' : '16:00 퇴실') + '</span></div>';
+            + (swim ? '<span class="out swim">수영</span>' : '') + '</div>';
       for (var i = 0; i < slots.length; i++){
         var sl = slots[i];
         html += '<div class="slot tone-' + sl.tone + '"><div class="slrow"><span class="ss">' + fmtHM(sl.s) + '–' + fmtHM(sl.e) + '</span><span class="sn">'
@@ -941,14 +947,16 @@
 
   /* ===== 미션 · 타이머 ===== */
   var MISSIONS = [
-    { id: "milk", emoji: "🍵", name: "밀크티", min: 40 },
-    { id: "math", emoji: "✏️", name: "수학 문제집", min: 20 },
-    { id: "free", emoji: "🎮", name: "자유시간", min: 60 },
-    { id: "read", emoji: "📖", name: "자기 전 독서", min: 30 }
+    { id: "milk", emoji: "🍵", name: "밀크티", tone: "peach", min: 40 },
+    { id: "math", emoji: "✏️", name: "수학 문제집", tone: "lav", min: 20 },
+    { id: "free", emoji: "🎮", name: "자유시간", tone: "sky", min: 60 },
+    { id: "read", emoji: "📖", name: "자기 전 독서", tone: "yellow", min: 30 }
   ];
   var checks = { date: "", done: {} };
   var timers = {};
   var activeId = null;
+  var pickedId = null;     /* 아이가 그림을 눌러 고른 미션 */
+  var adjOpen = false;     /* 시간 바꾸기 버튼 펼침 */
   var endAt = 0;
   var audioCtx = null;
 
@@ -981,29 +989,26 @@
 
   function updateMissionUI(){
     for (var i = 0; i < MISSIONS.length; i++){
-      var m = MISSIONS[i];
-      var done = !!checks.done[m.id];
-      var running = (activeId === m.id);
-      var left = timers[m.id].left;
-      $("ms-" + m.id).className = "mission" + ((i === 0 || i === 2) ? " left" : "") + (done ? " done" : "") + (running ? " running" : "");
-      $("chk-" + m.id).className = "chk" + (done ? " on" : "");
-      $("tm-" + m.id).textContent = fmtMS(left);
-      var tg = $("tg-" + m.id);
-      tg.textContent = running ? "Ⅱ 일시정지" : ((left !== timers[m.id].total) ? "▶ 계속" : "▶ 시작");
-      tg.className = "btn pri" + (running ? " pause" : "");
+      var id = MISSIONS[i].id;
+      var done = !!checks.done[id];
+      setClass("tile-" + id, "tile" + (done ? " done" : "") + (focusId() === id ? " sel" : ""));
+      setText("ts-" + id, done ? "✓ 했어!" : (activeId === id ? "하는 중" : MISSIONS[i].min + "분"));
     }
+    renderFocus();
   }
   function updateMissionProgress(){
     var n = 0;
     for (var i = 0; i < MISSIONS.length; i++) if (checks.done[MISSIONS[i].id]) n++;
-    $("missionProgress").textContent = (n === MISSIONS.length) ? "🎉 오늘 미션 모두 완료!" : "오늘 " + n + " / " + MISSIONS.length + "개 완료";
+    $("missionProgress").textContent = (n === MISSIONS.length) ? "🎉 전부 다 했어!" : MISSIONS.length + "개 중 " + n + "개 했어";
   }
   function updateTimerText(id){
-    $("tm-" + id).textContent = fmtMS(timers[id].left);
+    renderFocus();
   }
 
   function toggleCheck(id){
+    if (activeId === id) toggleTimer(id);   /* 돌던 타이머는 멈추고 완료 */
     checks.done[id] = !checks.done[id];
+    if (checks.done[id]) adjOpen = false;
     saveChecks();
     updateMissionUI();
     updateMissionProgress();
@@ -1120,6 +1125,8 @@
     checks = { date: curDayKey, done: {} };
     saveChecks();
     activeId = null;
+    pickedId = null;
+    adjOpen = false;
     endAt = 0;
     for (var i = 0; i < MISSIONS.length; i++){
       timers[MISSIONS[i].id].left = timers[MISSIONS[i].id].total;
@@ -1140,13 +1147,13 @@
     var dk = dateKey(now);
     if (dk !== curDayKey) onNewDay(now);
     $("bigClock").textContent = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
-    $("bigSec").textContent = pad2(now.getSeconds());
     renderNow(now);
     var mins = now.getHours() * 60 + now.getMinutes();
     if (mins !== lastMin){
       lastMin = mins;
       renderTimelineNow(now);
       renderSchoolCard(now);
+      updateMissionUI();
     }
     updateTimers(now);
   }
@@ -1628,18 +1635,34 @@
       while (el && el !== this && !el.getAttribute("data-view")) el = el.parentNode;
       if (el && el !== this) showView(el.getAttribute("data-view"));
     };
-    $("missionsCard").onclick = function(ev){
+    $("tiles").onclick = function(ev){
       var el = ev.target || ev.srcElement;
-      while (el && el !== this && !el.getAttribute("data-chk") && !el.getAttribute("data-m")) el = el.parentNode;
+      while (el && el !== this && !el.getAttribute("data-pick")) el = el.parentNode;
       if (!el || el === this) return;
-      var chk = el.getAttribute("data-chk");
-      if (chk){ toggleCheck(chk); return; }
-      var id = el.getAttribute("data-m");
+      pickedId = el.getAttribute("data-pick");
+      adjOpen = false;
+      updateMissionUI();
+      window.scrollTo(0, 0);
+    };
+    $("focusCard").onclick = function(ev){
+      var el = ev.target || ev.srcElement;
+      while (el && el !== this && !el.getAttribute("data-act")) el = el.parentNode;
+      if (!el || el === this) return;
       var act = el.getAttribute("data-act");
+      if (act === "back"){ pickedId = null; adjOpen = false; updateMissionUI(); return; }
+      if (act === "adj"){ adjOpen = !adjOpen; renderFocus(); return; }
+      var id = focusId();
+      if (!id) return;
       if (act === "toggle") toggleTimer(id);
+      else if (act === "done"){ pickedId = id; toggleCheck(id); }
       else if (act === "minus") adjustTimer(id, -300);
       else if (act === "plus") adjustTimer(id, 300);
       else if (act === "reset") resetTimer(id);
+    };
+    $("dayBtn").onclick = function(){
+      var open = $("dayBox").className === "hidden";
+      $("dayBox").className = open ? "" : "hidden";
+      this.textContent = open ? "🕐 접기 ▲" : "🕐 오늘 하루 전부 보기 ▼";
     };
   }
 
