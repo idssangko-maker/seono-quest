@@ -1,0 +1,11 @@
+{
+  "name": "선오 겨울방학 대시보드",
+  "short_name": "선오 방학",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF8EC",
+  "lang": "ko"
+}

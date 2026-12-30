@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="선오 겨울방학">
 <meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
 <title>선오 겨울방학 대시보드</title>
 <style>
   /* 넥서스 7 (Android 6.0.1 / 구형 Chrome·WebView) 호환용: CSS 변수·grid·gap·sticky 사용 안 함 */
@@ -31,6 +32,8 @@
   .night-btn{float:right;font-family:inherit;font-size:14px;font-weight:800;padding:9px 12px;margin-left:8px;
     border-radius:11px;border:2px solid #EADFC8;background:#FFFFFF;color:#33404F;cursor:pointer}
   body.night .night-btn{background:#1F2A36;border-color:#3A4757;color:#E6EDF5}
+  .fs-btn{background:#E6F5FC;border-color:#BFE3F5;color:#1B6A93}
+  body.night .fs-btn{background:#173243;border-color:#22506A;color:#8FD4F5}
 
   /* ── 탭 ── */
   .tabs{font-size:0;margin:8px 0 2px}
@@ -254,6 +257,7 @@
 <div class="wrap">
   <div class="topbar">
     <button type="button" id="nightBtn" class="night-btn">🌙 야간 모드</button>
+    <button type="button" id="fsBtn" class="night-btn fs-btn">⛶ 전체화면</button>
     <div class="brand">⛄ 선오 겨울방학 대시보드</div>
   </div>
 
@@ -1158,6 +1162,78 @@
     lsSet(THEME_KEY, night ? "night" : "day");
   }
 
+  /* ===== 전체화면 (Android 6.0.1 구형 Chrome 호환) ===== */
+  var fsWaitTimer = null;
+  var fsHelpShown = false;
+  function fsElement(){
+    try {
+      return document.fullscreenElement || document.webkitFullscreenElement ||
+        document.mozFullScreenElement || document.msFullscreenElement || null;
+    } catch(e){ return null; }
+  }
+  function isFsOn(){
+    if (fsElement()) return true;
+    try {
+      if (document.webkitIsFullScreen || document.mozFullScreen || document.msFullscreenElement) return true;
+    } catch(e){}
+    return false;
+  }
+  function updateFsBtn(){
+    var btn = $("fsBtn");
+    if (!btn) return;
+    btn.textContent = isFsOn() ? "✕ 전체화면 끝" : "⛶ 전체화면";
+  }
+  function showFsHelp(){
+    fsHelpShown = true;
+    showBanner("⛶ 이 브라우저는 전체화면 버튼을 막고 있어요. 주소창을 숨기려면 오른쪽 위 ⋮ 메뉴 → '홈 화면에 추가'로 열어 주세요.");
+  }
+  function toggleFullscreen(){
+    if (isFsOn()){
+      var ex = document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen ||
+        document.mozCancelFullScreen || document.msExitFullscreen;
+      if (ex){
+        try {
+          var r2 = ex.call(document);
+          if (r2 && r2.then) r2.then(updateFsBtn, function(){ updateFsBtn(); });
+        } catch(e2){}
+      }
+      return;
+    }
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen ||
+      el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (!req){ showFsHelp(); return; }
+    var ok = false;
+    try {
+      var r = req.call(el);
+      ok = true;
+      if (r && r.then){
+        r.then(function(){ updateFsBtn(); }, function(){ updateFsBtn(); showFsHelp(); });
+      }
+    } catch(e3){ ok = false; }
+    if (!ok){ showFsHelp(); return; }
+    if (fsWaitTimer){ window.clearTimeout(fsWaitTimer); fsWaitTimer = null; }
+    fsWaitTimer = window.setTimeout(function(){
+      fsWaitTimer = null;
+      updateFsBtn();
+      if (!isFsOn()) showFsHelp();
+    }, 900);
+  }
+  function onFsChange(){
+    updateFsBtn();
+    if (isFsOn()){
+      if (fsWaitTimer){ window.clearTimeout(fsWaitTimer); fsWaitTimer = null; }
+      if (fsHelpShown){ fsHelpShown = false; hideBanner(); }
+    }
+  }
+  function bindFsEvents(){
+    var evs = ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"];
+    for (var i = 0; i < evs.length; i++){
+      if (document.addEventListener) document.addEventListener(evs[i], onFsChange, false);
+      else if (document.attachEvent) document.attachEvent("on" + evs[i], onFsChange);
+    }
+  }
+
   /* ===== 탭 전환 ===== */
   function showView(name){
     var views = ["today", "week", "quest"];
@@ -1545,6 +1621,7 @@
       var isNight = (document.body.className === "night");
       applyTheme(!isNight);
     };
+    $("fsBtn").onclick = function(){ toggleFullscreen(); };
     $("bannerClose").onclick = hideBanner;
     $("mainTabs").onclick = function(ev){
       var el = ev.target || ev.srcElement;
@@ -1575,6 +1652,8 @@
     renderQuestHUD();
     renderWrong();
     bindEvents();
+    bindFsEvents();
+    updateFsBtn();
 
     var now = new Date();
     curDayKey = dateKey(now);
