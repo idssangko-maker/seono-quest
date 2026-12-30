@@ -872,7 +872,7 @@
       el.innerHTML = html;
       return;
     }
-    var html2 = '<div class="cardtitle">🏫 오늘은 등교일이 아니야</div>';
+    var html2 = '<div class="cardtitle">' + (dnum(now) === 20261230 ? '🏫 오늘은 방학식' : '🏫 오늘은 등교일이 아니야') + '</div>';
     if (dnum(now) === 20261230){
       html2 += '<div class="bigmsg">오늘은 방학식! 🎉<br>12:50 1교시 시작 — 오늘부터 겨울방학이야.</div>';
     } else {
@@ -891,6 +891,9 @@
     if (dnum(now) >= SCHOOL_START){
       html2 += '<div class="nextschool">겨울방학 시간표 기간이 지났어 — 개학일을 확인해 줘!</div>';
     }
+    if (dnum(now) >= 20270104 && dnum(now) <= 20270228){
+      html2 += '<div class="nextschool">📌 기억해 줘: 13:00~14:30 특색 방과후는 1/4~1/15 드론 및 코딩(6-2 교실(4층) · 강당 · 엘리베이터 금지) / 1/18~1/22 AI로 나만의 자료 만들기(5-2 교실(5층))이야. 화·목은 15:25 하교 · 수영!</div>';
+    }
     el.innerHTML = html2;
   }
 
@@ -906,7 +909,6 @@
       html += '<div class="daycol' + (isToday ? ' today' : '') + (dw === 5 ? ' last' : '') + '">';
       html += '<div class="daycard"><div class="dayhead"><span>' + DOW[dw] + '</span>'
             + '<span class="out' + (swim ? ' swim' : '') + '">' + (swim ? '15:25 퇴실 · 수영' : '16:00 퇴실') + '</span></div>';
-      html += '<div class="slot tone-dol"><div class="slrow"><span class="ss">08:45</span><span class="sn">입실</span></div></div>';
       for (var i = 0; i < slots.length; i++){
         var sl = slots[i];
         html += '<div class="slot tone-' + sl.tone + '"><div class="slrow"><span class="ss">' + fmtHM(sl.s) + '–' + fmtHM(sl.e) + '</span><span class="sn">'
