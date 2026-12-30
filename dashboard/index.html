@@ -75,13 +75,34 @@
   body.night .tone-pink{background:#3A2029;color:#FF9BB3;border-color:#5C3240}
   body.night .tone-dol{background:#222C37;color:#AAB8C6;border-color:#33414F}
 
+  /* ── 블록 그림 (직접 그린 24x24 픽셀) ── */
+  .px{display:inline-block;width:28px;height:28px;vertical-align:middle;background-repeat:no-repeat;background-position:center;
+    background-size:contain;image-rendering:-webkit-optimize-contrast;image-rendering:pixelated}
+  .femoji .px{width:120px;height:120px}
+  .te .px{width:60px;height:60px}
+  .brand .px{width:36px;height:36px;margin-right:4px}
+  .fnext .px{width:36px;height:36px;margin:0 2px}
+  .px-milk{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAz0lEQVR42mNkIANoq1j8R+ZfvXOCEZdaFnIM36sjjiLmzGDxH5clTAw0BiyUaHa+8pJgEFHsA3yG4/QBeiQSG+GELINrIBXcfPLu/80n7/5jcxjNI5nmFjDiCqYr+1sJan595zyc7Zi6BmscDP0gwpnRTq2Zx6BoYMjAwMDAcP/Ceaxq3r96P/A+GJxlUdLUuwwMDAwMvaFC1PNB0tS7cINp7oN52cpERzJeC+5fOA93NcxQUoOJidSwJzWYWIgNDmzixAQRI7EVO6UVz9AFAGeJgqqcI5UuAAAAAElFTkSuQmCC)}
+  .px-math{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABH0lEQVR42mNgoDFgpLaB2ioW/2Hsq3dOMDJS2/Azk3vhfJPcYgYmWgcREzVdf2WdEO44QA47YsHVOycY0Q1/eOI2AwMDA4N3lzDD1TsnGFlgCuTLN5Du7M6A/wwMDAy4DKdKEOEznGILCBnOwMDAwAJjbE0RJ9rgW0/fM6i9iyFoOF4fvAwMwGkBsYaTF0SXvYk2HCWIsLkcxhZfv4EhLqeRYVH6KZIMR8kk6OBFgD+qwCWv//8vef1/MEv1/4NZqv9vPnn3n5i8w0ROsPz0Okl5USG+HprxnuxjYBAshhsun3qLdmURqYZjjWSzLm84+9vsdwxcqUIMp8q2MtRejGZgyGlkWDSlnrySkBRw88k7KkfyYKgPBswCqlQ4AwoAW+3gHrnjMiQAAAAASUVORK5CYII=)}
+  .px-free{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA2klEQVR42mNgGAVDCmirWPzXVrH4T4oeFlIMN3L3gHH/X71zgpEYfUy09jULuitJ8REuOWTfMSJrSAlZQRVXz1kTAbeEoiCKvJHPEHkjn7xILmiXh7MnVD4k2xGM2IIH2XBsllz26mZgYGBg0N1WClEflcXAwMDAkFyXBldz8koHw9U7JxhJCiKvHD7KUhGya/EFEczlu5U5IALLpjFcvnGBtDjAFu7bpnyizAe4XIELSNyA6hs0OVlXwwAls5ACzHUqSC/siC3Q8BUbNA8iRlyuINb11NI/ggEAJYpOx+IM6zcAAAAASUVORK5CYII=)}
+  .px-read{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAsklEQVR42mNgGAUEACMyR1vF4j8+xVfvnGAkRR0DuuGEgLaKxX9i1cHMZSLWq7eevsfKJgRYYK7fqyNOUHEXPztRhu7VEWdwZrD4f/XOCUYWbArichpR+Ium1GM1yHvOSxT+1hRx7D5AB7gMJAdQ5AMJ9WY0kSlDzAdzbaeQZ8Gg8QEx6ijyATHqmGhd2A19C+BxcPbxBwYGEweiNN3xD2S4M1h8wEhsZUMqwFrpjAJsAABLCII8LC581AAAAABJRU5ErkJggg==)}
+  .px-sun{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABMElEQVR42mNgIAFoq1j811ax+M9AC6CtYvH/wSzV/w9mqZJkCRMDjQEjuisZGBgYrt45wYguhgtgU4sshiK5tewtAwMDA4N3lzDD1TsnGLVVLP5fWSeE14U6Qe/gatH14w0iUsIZn1pGXAoJuRybT7AFGxN6eCJLYtOMTwybfhZ0l2OzgNTkjGwWSuTAIghXEL2sY2VgYGBgEG/6jdNH6Gax4HLJwxO3MQW9YHLYdAhjNYfl6p0TjN5dqN4itzjAZhYjqUmSVAtZtFUs/suXb6BNOdEZ8J+FkJqt5kl45b1PzsMrT9ACQgYQAigWbE0RRxg85yVBXxBjOYoFyIaSYhCyw9DNYWFgYGB4eOEsRcGgk0NBHMALv/SpqIbOzCY9DvC6kkgDB6bKpGVOprUHGADJhJIPvHqLRAAAAABJRU5ErkJggg==)}
+  .px-school{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA3UlEQVR42mNkIAFoq1j8xyZ+9c4JRlx6WEgx3Mjdg+GtQQamZGfAf1yWMDHQGNDcAhZSNTzsDKBuHOCKWGIMZ2BgYGAkZPheHXGscmcff2BgYGBgKPv4E68lgycOxNdvYNBRtWS4cvs4RMDEgTQLCIU1qfEECzYWmIIr+1uxan6ZOwmv4bj06ThW/7965wQjSXEADx5y48B7hzaK5FaPqwifBAbgNASfvmFWVCB7jRSATx/R+WAGwwMUvimDAHUjGR8Y0EimXxy8vnOeLMMJ6aN5EDFSo7AjpyKiGgAA6ZlXNgwrPx0AAAAASUVORK5CYII=)}
+  .px-home{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA20lEQVR42mNgGOxAW8Xiv7aKxX9c8oykGITMv3rnBKO2isX/3lAhBgYGBobi1e8Yrt45gWEeC7GG79URRxFzZsDtamTARI7hDAwMDNjESLYAl+GkWMJEruHEAhZKDTe4zkqaD8h1+V4dcQZsyZUR3fAufnaKgqTs40+U5MpETcMZGBgYuvjZUXyC4YMr+1tJNvT1nfNwtmPqGuw+oBXAmZO9d2ij8Ld6XKWuBfjAzmm9KHwjNyfyiwpKwcDFAblhTlUfuEfS2IKdywdBHNDcAkZCdS+pAFu9TFMAAGhQRyHnzx1AAAAAAElFTkSuQmCC)}
+  .px-rice{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAvUlEQVR42mNgGOqAkZACbRWL//jkr945wUi27doqFv8JAUIOYCLX5eSqJejym0/ekeQTJkKW3Xr6nuHW0/dwvpq0IEmOZSGkAJ+ByBaTHAfUAixkRxSByIYlX0aYhHz5Bqq6/GFnAMPVOycYaR5E9LHg6p0TjA87A6gePDiT6dYUcbIM9p7zkrh8gE3hoI0DRqzp2L2WPNN2NmMU4UxUK9txmMFIsPgl5Buoq3E5kAWfK4gtPvD5fGCrzCEBABTOmoaGuZOVAAAAAElFTkSuQmCC)}
+  .px-bath{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABAUlEQVR42mNgGGigrWLxX1vF4j/NDPea/eK/1+wXZFvCgstgQhaji129c4IRm1pGbJrlyzcwMDAwMDzsDMAwQFvF4v+VdUIYBukEvcNqCRMhL169c4IR2fC9OuJwA8kKoqt3TjAydAb8h7FxBRc2XxAdByjBcfs4poLL3uRHMjGpRSfoHQOyxTqqlsRZgBzBuID3nJcM6Grg/M6A/+gRzUTrjMpCStCg+wRfHoH5hAU9MnFpJAagxQsiuLRVLP5TG8B8wkTXUpParqdvKmJgYGC49fQ91S2guQ8YSS0miAHIuRlrfWDk7sHAwMDAcG7nDpwVCbHq6ZdMKanoadowIAQAqSoXIj/mMJIAAAAASUVORK5CYII=)}
+  .px-moon{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABD0lEQVR42s1VuxGDMAyVOSYIA6SBCgYwM9BlGIZgmHTMAAM4ldMwAKxAipw4EPIvhFxUAWfe03uSJYB/iTyVc57KOfQ/4QLFZ3W/AABAcZvg8ezFIQIERlAEBoANOJ6zEcYc+Bp4HRRc6e5NnpWziSTyAQ+1hVVgy9ykpsjKcItCsue+07pEn2Rv6zqlO1C6W4iis+9P/I2s0RKuLoLaU9wmoHaZ6kBalT1zukXCt8g2FbZWXRQMvfb2m7bq4XuwHXZ8xnkq2XGxmS1tPcJVZl7eIjFGW49QNcmOeKdg6LUXCSpyWbuT2dbj8m4josBc9uw+oCQ+YQJ3LhwXUdUk4Jqm3isTyRDUBfyzpX96vAAnqreifhzkUQAAAABJRU5ErkJggg==)}
+  .px-books{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAv0lEQVR42mNgIBFoq1j811ax+E+seiZSDedKFWLgShViINYSJlIMZyADsBBr+F4dcQjnOIRypkUQkQNobgELJeGNS93VOycYYWxGbJrM5xlT5OqTSWfhluCN5Lm2U8iyQIfBcrhHMgwkH86h2AJGnBmKDOB85SVGKsLpA/H1G0i3QdUSxfBhHskvAwPIMlBbxeI/1pysrWLxX758A1Vc/bAzAH9O3poiTpEFOp3DPpK957ykmgWM1Kh38dUHNAcAQwU74XoadpcAAAAASUVORK5CYII=)}
+  .px-star{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAvElEQVR42mNkIBJoq1j8R+ZfvXOCkRh9jMQafmWdEIqYTtA7oixhYqAxGHgL0MOeWDmi4gBb2KMDQnFB8yBiIcW7pAQVzFeMxAYFqQAWdIMjmeoEvSNKbOAi+eqdE4w6QZCIojQuYD6DRTITMYUXNkvxOQTZLEZcSQ7dgJd1rCh88abfeF2ONyeTk2xx5Wj6J1Nq52hGSoOGUFDRPKOxoAs8PHEbizJhrJqJUUvzSGYktujF1qrAV0zTDQAAhy5lbnh+ud0AAAAASUVORK5CYII=)}
+  .px-boss{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA/klEQVR42mNgwAG0VSz+a6tY/CdHjCDQVrH4//+S1///l7zgmokVQwdMxFpIjBg2wEJIwZV1QkSJ4QJMpATdyzpWhpd1rCQFNwspisWbfjOQCnBboLuVKANuPX0PZXmRF0Q6qpYMOqqWRItTFAfkAMKp6PZxOPvhbDUk8VtoQUSFSJZPvUV9HzAwMDDE5TRiFV80pZ6gXkZcORQ5aIhJRUEOkFR09c4JRpwWaKtY/L9y+zjDy8AAsiL045T5DEEOXiiWDEwqEl+/gbiiA8mnH6fMH5h8QJIFcTmNOFPUgOVkzJqMDHDzyTs4Rq+Ihn4QkVQWEVM0EF1UkAvQiwoA8U2qRlTi1nMAAAAASUVORK5CYII=)}
+
   /* ── 지금 할 일 하나 ── */
   .focus{text-align:center;padding:12px 14px 16px;border-width:3px}
   .ftop{overflow:hidden;font-weight:800}
   .fclock{float:left;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
   .fdate{float:right;font-size:16px;line-height:1.95}
   .flabel{font-size:18px;font-weight:800}
-  .femoji{font-size:76px;line-height:1.15}
+  .femoji{line-height:1;margin:4px 0}
   .ftitle{font-size:40px;font-weight:900;line-height:1.2;word-break:keep-all}
   .ftime{font-size:24px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
   .ftime.big{font-size:64px;font-weight:900;line-height:1.1;letter-spacing:-1px}
@@ -92,7 +113,7 @@
   .fbar .barfill{height:18px;border-radius:9px;background-color:currentColor}
   .fbtns{font-size:0;margin-top:14px}
   .fbtn{display:inline-block;width:46%;max-width:270px;margin:0 1.5%;min-height:76px;font-family:inherit;font-size:26px;
-    font-weight:900;border-radius:20px;border:none;color:#FFFFFF;cursor:pointer;vertical-align:top}
+    font-weight:900;border-radius:8px;border:none;box-shadow:inset 0 -8px 0 rgba(0,0,0,0.22),inset 0 4px 0 rgba(255,255,255,0.25);color:#FFFFFF;cursor:pointer;vertical-align:top}
   .fbtn.go{background:#1F6FB2}
   .fbtn.go.pause{background:#B5541F}
   .fbtn.ok{background:#1B7A5C}
@@ -104,14 +125,14 @@
 
   /* ── 미션 타일 ── */
   .tiles{font-size:0;margin:0 -1%}
-  .tile{display:inline-block;width:23%;margin:0 1%;padding:10px 2px;font-family:inherit;border-radius:16px;
+  .tile{display:inline-block;width:23%;margin:0 1%;padding:10px 2px;font-family:inherit;border-radius:8px;box-shadow:inset 0 -6px 0 rgba(0,0,0,0.07);
     border:3px solid #EADFC8;background:#FFFDF8;color:#33404F;text-align:center;cursor:pointer;vertical-align:top}
   body.night .tile{background:#141B24;border-color:#3A4757;color:#E6EDF5}
   .tile.sel{border-color:#1F6FB2}
   body.night .tile.sel{border-color:#5AA9E6}
   .tile.done{background:#E2F7EF;border-color:#5BC49A;color:#1B7A5C}
   body.night .tile.done{background:#16362C;border-color:#3E9E7C;color:#7AD3B4}
-  .te{display:block;font-size:40px;line-height:1.2}
+  .te{display:block;line-height:1;margin-bottom:4px}
   .tn{display:block;font-size:17px;font-weight:900;white-space:nowrap}
   .ts{display:block;font-size:14px;font-weight:800;margin-top:2px;white-space:nowrap}
   .dayBtn{display:block;width:100%;min-height:56px;font-family:inherit;font-size:18px;font-weight:800;border-radius:16px;
@@ -258,7 +279,7 @@
   <div class="topbar">
     <button type="button" id="nightBtn" class="night-btn">🌙 야간 모드</button>
     <button type="button" id="fsBtn" class="night-btn fs-btn">⛶ 전체화면</button>
-    <div class="brand">⛄ 대장의 겨울방학</div>
+    <div class="brand"><span class="px px-boss"></span>대장의 겨울방학</div>
   </div>
 
   <div class="tabs" id="mainTabs">
@@ -275,10 +296,10 @@
         <span class="fdate" id="bigDate"></span>
       </div>
       <div class="flabel" id="fLabel">⏰ 지금은</div>
-      <div class="femoji" id="fEmoji"></div>
+      <div class="femoji"><span class="px" id="fEmoji"></span></div>
       <div class="ftitle" id="fTitle">불러오는 중...</div>
       <div class="ftime" id="fTime"></div>
-      <div class="bar fbar"><div class="barfill" id="fFill"></div></div>
+      <div class="bar fbar" id="fBar"><div class="barfill" id="fFill"></div></div>
       <div class="fbtns hidden" id="fBtns">
         <button type="button" class="fbtn go" id="fGo" data-act="toggle">▶ 시작</button>
         <button type="button" class="fbtn ok" id="fDone" data-act="done">✓ 다 했어!</button>
@@ -292,16 +313,16 @@
           <button type="button" class="btn" data-act="reset">↺ 처음으로</button>
         </div>
       </div>
-      <div class="fnext" id="fNext"></div>
+      <div class="fnext">다음 👉 <span class="px" id="fNextPic"></span> <span id="fNext"></span></div>
     </div>
 
     <div class="card">
       <div class="cardtitle">⭐ 오늘 미션 <span class="mprog" id="missionProgress"></span></div>
       <div class="tiles" id="tiles">
-        <button type="button" class="tile" id="tile-milk" data-pick="milk"><span class="te">🍵</span><span class="tn">밀크티</span><span class="ts" id="ts-milk"></span></button>
-        <button type="button" class="tile" id="tile-math" data-pick="math"><span class="te">✏️</span><span class="tn">수학</span><span class="ts" id="ts-math"></span></button>
-        <button type="button" class="tile" id="tile-free" data-pick="free"><span class="te">🎮</span><span class="tn">자유시간</span><span class="ts" id="ts-free"></span></button>
-        <button type="button" class="tile" id="tile-read" data-pick="read"><span class="te">📖</span><span class="tn">책 읽기</span><span class="ts" id="ts-read"></span></button>
+        <button type="button" class="tile" id="tile-milk" data-pick="milk"><span class="te"><span class="px px-milk"></span></span><span class="tn">밀크티</span><span class="ts" id="ts-milk"></span></button>
+        <button type="button" class="tile" id="tile-math" data-pick="math"><span class="te"><span class="px px-math"></span></span><span class="tn">수학</span><span class="ts" id="ts-math"></span></button>
+        <button type="button" class="tile" id="tile-free" data-pick="free"><span class="te"><span class="px px-free"></span></span><span class="tn">자유시간</span><span class="ts" id="ts-free"></span></button>
+        <button type="button" class="tile" id="tile-read" data-pick="read"><span class="te"><span class="px px-read"></span></span><span class="tn">책 읽기</span><span class="ts" id="ts-read"></span></button>
       </div>
     </div>
 
@@ -654,12 +675,12 @@
       b.push({ s: 525, e: 960, title: "방학 자유시간", emoji: "🏠", tone: "mint", kind: "day", sub: "학교 없는 날" });
     }
     b.push({ s: 960, e: 1020, title: "간식 · 휴식", emoji: "🏠", tone: "mint", kind: "day" });
-    b.push({ s: 1020, e: 1060, title: "밀크티 40분", emoji: "🍵", tone: "peach", kind: "mission", mid: "milk", sub: "위에서 그림을 누르고 ▶ 시작!" });
-    b.push({ s: 1060, e: 1080, title: "수학 문제집 20분", emoji: "✏️", tone: "lav", kind: "mission", mid: "math", sub: "위에서 그림을 누르고 ▶ 시작!" });
+    b.push({ s: 1020, e: 1060, title: "밀크티 40분", emoji: "🍵", tone: "peach", kind: "mission", mid: "milk", sub: "다 하면 위에서 ✓ 다 했어! 누르기" });
+    b.push({ s: 1060, e: 1080, title: "수학 문제집 20분", emoji: "✏️", tone: "lav", kind: "mission", mid: "math", sub: "다 하면 위에서 ✓ 다 했어! 누르기" });
     b.push({ s: 1080, e: 1140, title: "저녁밥", emoji: "🍚", tone: "yellow", kind: "day" });
     b.push({ s: 1140, e: 1200, title: "자유시간 1시간", emoji: "🎮", tone: "mint", kind: "mission", mid: "free", sub: "위에서 그림을 누르고 ▶ 시작!" });
     b.push({ s: 1200, e: 1260, title: "씻기 · 양치 · 휴식", emoji: "🛁", tone: "pink", kind: "day" });
-    b.push({ s: 1260, e: 1290, title: "자기 전 독서 30분", emoji: "📖", tone: "lav", kind: "mission", mid: "read", sub: "위에서 그림을 누르고 ▶ 시작!" });
+    b.push({ s: 1260, e: 1290, title: "자기 전 독서 30분", emoji: "📖", tone: "lav", kind: "mission", mid: "read", sub: "다 하면 위에서 ✓ 다 했어! 누르기" });
     b.push({ s: 1290, e: 450, title: "꿈나라 (잠)", emoji: "🌙", tone: "sky", kind: "sleep", sub: "아침 07:30까지 푹 자자" });
     return b;
   }
@@ -747,6 +768,9 @@
     renderFocus();
   }
   function setText(id, t){ if ($(id).textContent !== t) $(id).textContent = t; }
+  var PICS = { "🍵": "milk", "✏️": "math", "🎮": "free", "📖": "read", "🌅": "sun", "🏫": "school", "🏠": "home",
+    "🍚": "rice", "🛁": "bath", "🌙": "moon", "📚": "books", "✨": "star" };
+  function picClass(emoji){ return "px px-" + (PICS[emoji] || "star"); }
   function setClass(id, c){ if ($(id).className !== c) $(id).className = c; }
   /* 화면에 보여줄 미션: 아이가 고른 것 → 돌아가는 타이머 → 지금 시간의 미션 */
   function focusId(){
@@ -762,24 +786,26 @@
       var done = !!checks.done[id], running = (activeId === id);
       setClass("focusCard", "card focus tone-" + (done ? "mint" : m.tone));
       setText("fLabel", done ? "참 잘했어! 🎉" : (running ? "하는 중! 힘내!" : (id === info.mid ? "⏰ 지금 할 일" : "⭐ 이 미션 할까?")));
-      setText("fEmoji", m.emoji);
+      setClass("fEmoji", done ? "px px-boss" : picClass(m.emoji));
       setText("fTitle", m.name);
-      setClass("fTime", done ? "ftime" : "ftime big");
-      setText("fTime", done ? "다 했어!" : fmtMS(t.left));
+      setClass("fTime", (done || m.noTimer) ? "ftime" : "ftime big");
+      setText("fTime", done ? "다 했어!" : (m.noTimer ? "다 하면 눌러 줘!" : fmtMS(t.left)));
+      setClass("fBar", "bar fbar" + (m.noTimer ? " hidden" : ""));
       pct = done ? 100 : Math.round((1 - t.left / Math.max(t.total, t.left)) * 100);
       setClass("fBtns", "fbtns");
-      setClass("fGo", "fbtn go" + (running ? " pause" : "") + (done ? " hidden" : ""));
+      setClass("fGo", "fbtn go" + (running ? " pause" : "") + ((done || m.noTimer) ? " hidden" : ""));
       setText("fGo", running ? "Ⅱ 잠깐 멈춤" : (t.left !== t.total ? "▶ 계속" : "▶ 시작"));
       setClass("fDone", "fbtn ok" + (done ? " undo" : ""));
       setText("fDone", done ? "↩ 아직 안 했어" : "✓ 다 했어!");
       setClass("fMore", "fmore");
-      setClass("fAdjBtn", "flink" + (done ? " hidden" : ""));
+      setClass("fAdjBtn", "flink" + ((done || m.noTimer) ? " hidden" : ""));
       setClass("fAdj", (adjOpen && !done) ? "" : "hidden");
       setClass("fBack", "flink" + ((pickedId && pickedId !== info.mid) ? "" : " hidden"));
     } else {
       setClass("focusCard", "card focus tone-" + info.tone);
       setText("fLabel", "⏰ 지금은");
-      setText("fEmoji", info.emoji);
+      setClass("fBar", "bar fbar");
+      setClass("fEmoji", picClass(info.emoji));
       setText("fTitle", info.title);
       setClass("fTime", "ftime");
       setText("fTime", fmtLeft(info.rem) + " 남았어");
@@ -790,7 +816,8 @@
     if (pct < 0) pct = 0;
     if (pct > 100) pct = 100;
     $("fFill").style.width = pct + "%";
-    setText("fNext", "다음 👉 " + info.nextEmoji + " " + info.nextTitle + " (" + fmtHM(info.nextStart) + ")");
+    setClass("fNextPic", picClass(info.nextEmoji));
+    setText("fNext", info.nextTitle + " (" + fmtHM(info.nextStart) + ")");
   }
   /* 아이가 읽기 쉽게 초는 빼고 분 단위로 */
   function fmtLeft(sec){
@@ -808,7 +835,7 @@
       html += '<div class="tlwrap" id="tlw-' + i + '">'
             +   '<div class="tlrow">'
             +     '<div class="tltime">' + fmtHM(b.s) + (b.s === 525 ? '' : '<br>~' + fmtHM(b.e)) + '</div>'
-            +     '<div class="tlbody"><span class="tlemoji">' + b.emoji + '</span> <span class="tltitle">' + esc(b.title) + '</span>'
+            +     '<div class="tlbody"><span class="' + picClass(b.emoji) + '"></span> <span class="tltitle">' + esc(b.title) + '</span>'
             +       '<span class="tlnow hidden" id="tln-' + i + '">지금!</span>'
             +       (b.sub ? '<span class="tlnote">' + esc(b.sub) + '</span>' : '')
             +     '</div>'
@@ -947,10 +974,10 @@
 
   /* ===== 미션 · 타이머 ===== */
   var MISSIONS = [
-    { id: "milk", emoji: "🍵", name: "밀크티", tone: "peach", min: 40 },
-    { id: "math", emoji: "✏️", name: "수학 문제집", tone: "lav", min: 20 },
+    { id: "milk", emoji: "🍵", name: "밀크티", tone: "peach", min: 40, noTimer: true },
+    { id: "math", emoji: "✏️", name: "수학 문제집", tone: "lav", min: 20, noTimer: true },
     { id: "free", emoji: "🎮", name: "자유시간", tone: "sky", min: 60 },
-    { id: "read", emoji: "📖", name: "자기 전 독서", tone: "yellow", min: 30 }
+    { id: "read", emoji: "📖", name: "자기 전 독서", tone: "yellow", min: 30, noTimer: true }
   ];
   var checks = { date: "", done: {} };
   var timers = {};
@@ -992,7 +1019,7 @@
       var id = MISSIONS[i].id;
       var done = !!checks.done[id];
       setClass("tile-" + id, "tile" + (done ? " done" : "") + (focusId() === id ? " sel" : ""));
-      setText("ts-" + id, done ? "✓ 했어!" : (activeId === id ? "하는 중" : MISSIONS[i].min + "분"));
+      setText("ts-" + id, done ? "✓ 했어!" : (activeId === id ? "하는 중" : (MISSIONS[i].noTimer ? "아직" : MISSIONS[i].min + "분")));
     }
     renderFocus();
   }
